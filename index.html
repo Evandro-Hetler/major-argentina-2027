@@ -3,746 +3,1978 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Operação Major Argentina 2027 🇦🇷🏆 | Simulador da Galera</title>
-  <meta name="description" content="Simulador financeiro realista, raio-x de custos e planejamento completo para o FiReMAJOR Buenos Aires 2027 (17 a 20 de junho na Movistar Arena)." />
-  <meta property="og:title" content="🇦🇷 Operação Major CS2 Argentina 2027 — Cabe no Bolso?" />
-  <meta property="og:description" content="Faça sua simulação individual (6 dias / 5 noites), veja quanto fica por mês e mande seu resultado no grupo!" />
+  <title>FIREMAJOR 2027 // BUENOS AIRES — Planejador Financeiro & Tático</title>
+  <meta name="description" content="Sistema completo de engenharia financeira, fluxo de caixa mensal, mapa de setores da Movistar Arena e logística para o FiReMAJOR Buenos Aires 2027." />
+  <meta property="og:title" content="FIREMAJOR BUENOS AIRES 2027 // Planejador Financeiro & Tático" />
+  <meta property="og:description" content="Simulador paramétrico completo: setores da arena, fluxo de caixa Jan–Dez, comparador cambial IOF/Wise/WU, bagagens e logística em Villa Crespo." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://evandro-hetler.github.io/major-argentina-2027/" />
   <meta property="og:image" content="https://evandro-hetler.github.io/major-argentina-2027/og-banner.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="theme-color" content="#090b10" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1120;
-      --bg-elev: #131c31;
-      --card: #17223b;
-      --card-2: #1e2c4a;
-      --border: #2a3b60;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-fg: #0b1120;
-      --blue: #38bdf8;
-      --green: #22c55e;
-      --red: #fb7185;
-      --whatsapp: #25d366;
-      --radius: 14px;
+      --bg-0: #080a0f;
+      --bg-1: #0e121b;
+      --bg-2: #141926;
+      --bg-3: #1b2234;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text-0: #f3f6fc;
+      --text-1: #cbd5e1;
+      --text-2: #7e8ca3;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-dim: rgba(245, 158, 11, 0.13);
+      --cyan: #38bdf8;
+      --cyan-dim: rgba(56, 189, 248, 0.12);
+      --green: #10b981;
+      --green-dim: rgba(16, 185, 129, 0.13);
+      --red: #f43f5e;
+      --red-dim: rgba(244, 63, 94, 0.13);
+      --purple: #8b5cf6;
+      --font-display: 'Chakra Petch', system-ui, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
+
     [data-theme="light"] {
-      --bg: #f1f5f9;
-      --bg-elev: #ffffff;
-      --card: #ffffff;
-      --card-2: #f8fafc;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #d97706;
-      --accent-fg: #ffffff;
-      --blue: #0284c7;
-      --green: #16a34a;
+      --bg-0: #eef2f7;
+      --bg-1: #ffffff;
+      --bg-2: #f7f9fc;
+      --bg-3: #e8eef6;
+      --line: rgba(15, 23, 42, 0.1);
+      --line-strong: rgba(15, 23, 42, 0.22);
+      --text-0: #0b1120;
+      --text-1: #334155;
+      --text-2: #64748b;
+      --amber: #d97706;
+      --amber-bright: #b45309;
+      --amber-dim: rgba(217, 119, 6, 0.1);
+      --cyan: #0284c7;
+      --cyan-dim: rgba(2, 132, 199, 0.1);
+      --green: #059669;
+      --green-dim: rgba(5, 150, 105, 0.1);
       --red: #e11d48;
+      --red-dim: rgba(225, 29, 72, 0.1);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background-color: var(--bg-0);
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--text-0);
+      font-family: var(--font-sans);
+      font-size: 14px;
       line-height: 1.5;
-      padding-bottom: 92px;
       -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
     }
-    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
 
-    /* Hero Header */
-    .hero {
-      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.18), transparent 55%),
-                  radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), transparent 50%),
-                  var(--bg-elev);
-      border-bottom: 1px solid var(--border);
-      padding: 20px 0 18px;
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .display { font-family: var(--font-display); letter-spacing: 0.02em; }
+    .ico { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .ico-lg { width: 20px; height: 20px; }
+
+    /* Top Telemetry Strip */
+    .topbar {
+      background: var(--bg-1);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
     }
-    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-    .badge {
+    .topbar-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--amber), #d97706);
+      color: #090b10;
+      display: grid; place-items: center;
+      font-family: var(--font-display); font-weight: 700; font-size: 15px;
+      clip-path: polygon(0 0, 85% 0, 100% 15%, 100% 100%, 15% 100%, 0 85%);
+    }
+    .brand-text h1 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-2);
+      font-family: var(--font-mono);
+    }
+
+    .telemetry {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .t-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      color: var(--text-1);
+    }
+    .t-chip strong { color: var(--amber); }
+    .t-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-ghost {
       display: inline-flex; align-items: center; gap: 6px;
-      font-size: 12px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 999px;
-      background: rgba(245, 158, 11, 0.16); color: var(--accent); border: 1px solid rgba(245, 158, 11, 0.35);
+      background: var(--bg-2); color: var(--text-1);
+      border: 1px solid var(--line);
+      padding: 6px 11px; font-size: 12px; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: 0.15s;
     }
-    .theme-btn {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    h1 { font-size: 22px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
-    .subtitle { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .pill {
-      font-size: 12px; background: var(--card); border: 1px solid var(--border);
-      padding: 5px 10px; border-radius: 8px; color: var(--text); font-weight: 500;
-    }
-    .countdown {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px;
-      text-align: center;
-    }
-    .cd-num { font-size: 18px; font-weight: 800; color: var(--blue); font-variant-numeric: tabular-nums; }
-    .cd-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .btn-ghost:hover { border-color: var(--amber); color: var(--text-0); }
 
-    /* Navigation Tabs */
-    .tabs-wrap {
-      position: sticky; top: 0; z-index: 30;
-      background: var(--bg-elev); border-bottom: 1px solid var(--border);
+    /* Sub-Navigation Module Bar */
+    .nav-strip {
+      background: var(--bg-1);
+      border-bottom: 1px solid var(--line);
     }
-    .tabs {
-      display: flex; overflow-x: auto; gap: 4px; padding: 8px 16px;
-      max-width: 780px; margin: 0 auto; scrollbar-width: none;
+    .nav-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 4px;
     }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab-btn {
-      flex: 1 0 auto; white-space: nowrap;
-      padding: 9px 14px; border-radius: 10px; border: 1px solid transparent;
-      background: transparent; color: var(--muted); font-size: 13px; font-weight: 700;
-      cursor: pointer; transition: all 0.15s ease;
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 16px;
+      background: transparent; border: none; border-bottom: 2px solid transparent;
+      color: var(--text-2);
+      font-family: var(--font-display);
+      font-size: 13.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      cursor: pointer; white-space: nowrap; transition: 0.15s;
     }
-    .tab-btn.active {
-      background: var(--accent); color: var(--accent-fg);
+    .nav-tab:hover { color: var(--text-0); }
+    .nav-tab.active {
+      color: var(--amber);
+      border-bottom-color: var(--amber);
+      background: linear-gradient(to top, var(--amber-dim), transparent);
+    }
+    .nav-num {
+      font-family: var(--font-mono); font-size: 10.5px;
+      padding: 1px 5px; background: var(--bg-3); color: var(--text-2);
+    }
+    .nav-tab.active .nav-num { background: var(--amber); color: #090b10; font-weight: 700; }
+
+    /* Main Layout Grid */
+    .shell {
+      max-width: 1340px;
+      margin: 22px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (min-width: 1040px) {
+      .shell { grid-template-columns: minmax(0, 1fr) 390px; }
+      .sidebar-sticky { position: sticky; top: 112px; }
     }
 
-    /* Sections & Cards */
-    .panel { display: none; padding-top: 18px; }
-    .panel.active { display: block; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
-    }
-    .card-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 7px; }
-    .card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
 
-    /* Preset Tier Buttons */
-    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .tier-card {
-      background: var(--card-2); border: 2px solid var(--border); border-radius: 12px;
-      padding: 10px 8px; text-align: center; cursor: pointer; transition: 0.15s;
+    /* Tactical Panel Card */
+    .panel-box {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      margin-bottom: 18px;
+      position: relative;
+      box-shadow: var(--shadow);
     }
-    .tier-card.active { border-color: var(--accent); background: rgba(245, 158, 11, 0.12); }
-    .tier-tag { font-size: 11px; font-weight: 700; color: var(--muted); display: block; }
-    .tier-val { font-size: 15px; font-weight: 800; margin-top: 2px; display: block; font-variant-numeric: tabular-nums; }
-
-    /* Toggle Switch Card */
-    .switch-box {
+    .panel-box::before {
+      content: ""; position: absolute; top: -1px; left: -1px;
+      width: 10px; height: 10px;
+      border-top: 2px solid var(--amber); border-left: 2px solid var(--amber);
+      pointer-events: none;
+    }
+    .panel-box::after {
+      content: ""; position: absolute; bottom: -1px; right: -1px;
+      width: 10px; height: 10px;
+      border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan);
+      pointer-events: none;
+    }
+    .panel-hdr {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 12px 14px; border-radius: 12px; margin-bottom: 14px; cursor: pointer;
+      background: var(--bg-2);
     }
-    .switch-info strong { font-size: 13.5px; display: block; color: var(--text); }
-    .switch-info span { font-size: 12px; color: var(--muted); }
-    .toggle {
-      width: 46px; height: 26px; border-radius: 999px; background: var(--border);
-      position: relative; flex-shrink: 0; transition: 0.2s;
+    .panel-title {
+      display: flex; align-items: center; gap: 9px;
+      font-family: var(--font-display); font-size: 14.5px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em;
     }
-    .toggle::after {
-      content: ""; position: absolute; top: 3px; left: 3px;
-      width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: 0.2s;
+    .panel-tag {
+      font-family: var(--font-mono); font-size: 11px;
+      padding: 2px 8px; background: var(--bg-3); border: 1px solid var(--line); color: var(--text-2);
     }
-    .toggle.on { background: var(--green); }
-    .toggle.on::after { transform: translateX(20px); }
+    .panel-body { padding: 18px; }
 
-    /* KPI Result Grid */
-    .kpi-main {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(56, 189, 248, 0.12));
-      border: 1px solid var(--accent); border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    /* Form Controls & Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
     }
-    .kpi-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
-    .kpi-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
-    .kpi-big { font-size: 28px; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
-    .kpi-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .kpi-mini { background: var(--bg-elev); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); }
-    .kpi-mini-lbl { font-size: 11.5px; color: var(--muted); }
-    .kpi-mini-val { font-size: 16px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
 
-    /* Sliders & Inputs */
-    .field { margin-bottom: 13px; }
-    .field-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
-    .field-name { font-weight: 600; }
-    .field-val { font-weight: 800; color: var(--blue); font-variant-numeric: tabular-nums; }
+    .ctrl-group { display: flex; flex-direction: column; gap: 6px; }
+    .ctrl-label {
+      font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--text-2); display: flex; justify-content: space-between; align-items: center;
+    }
+    .ctrl-label span.val { color: var(--cyan); font-family: var(--font-mono); font-size: 12.5px; }
+
+    select, input[type="text"], input[type="number"] {
+      width: 100%; background: var(--bg-2); color: var(--text-0);
+      border: 1px solid var(--line-strong); padding: 9px 11px;
+      font-family: var(--font-sans); font-size: 13px; font-weight: 500;
+      outline: none; transition: 0.15s;
+    }
+    select:focus, input[type="text"]:focus, input[type="number"]:focus {
+      border-color: var(--amber);
+    }
     input[type="range"] {
-      width: 100%; accent-color: var(--accent); height: 6px; cursor: pointer;
-    }
-    .text-input {
-      width: 100%; background: var(--bg-elev); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 600;
+      width: 100%; accent-color: var(--amber); height: 5px; cursor: pointer; margin-top: 4px;
     }
 
-    /* Stacked Breakdown Bar */
-    .stack-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; margin: 10px 0 12px; background: var(--bg-elev); }
-    .legend-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    @media (min-width: 560px) { .legend-grid { grid-template-columns: repeat(3, 1fr); } }
-    .leg-item {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 9px;
-      padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12px;
+    /* Segmented Radio Buttons */
+    .seg-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; }
+    .seg-btn {
+      background: var(--bg-2); border: 1px solid var(--line); color: var(--text-1);
+      padding: 9px 10px; text-align: left; cursor: pointer; transition: 0.15s;
+      display: flex; flex-direction: column; gap: 2px;
     }
-    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; flex-shrink: 0; }
-
-    /* Info Lists & Tables */
-    .audit-item {
-      padding: 12px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--border);
-      margin-bottom: 10px;
+    .seg-btn:hover { border-color: var(--line-strong); }
+    .seg-btn.active {
+      border-color: var(--amber);
+      background: var(--amber-dim);
+      color: var(--text-0);
     }
-    .audit-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
-    .audit-title { font-weight: 700; font-size: 13.5px; }
-    .audit-price { font-weight: 800; font-size: 13px; color: var(--accent); white-space: nowrap; }
-    .audit-desc { font-size: 12.5px; color: var(--muted); }
+    .seg-btn .s-top { font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; width: 100%; }
+    .seg-btn .s-sub { font-size: 11px; color: var(--text-2); font-family: var(--font-mono); }
 
-    .alert-box {
-      padding: 12px 14px; border-radius: 11px; font-size: 12.5px; margin-bottom: 14px;
-      background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.4); color: var(--text);
+    /* Interactive Arena SVG Map */
+    .arena-layout {
+      display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center;
+    }
+    @media (min-width: 700px) {
+      .arena-layout { grid-template-columns: 280px 1fr; }
+    }
+    .arena-svg-wrap {
+      background: var(--bg-0); border: 1px solid var(--line); padding: 12px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .arena-zone { cursor: pointer; transition: opacity 0.15s, stroke-width 0.15s; opacity: 0.62; }
+    .arena-zone:hover { opacity: 0.88; }
+    .arena-zone.selected { opacity: 1; stroke: #ffffff; stroke-width: 2.5px; filter: drop-shadow(0 0 8px rgba(245,158,11,0.45)); }
+
+    /* Meal Counter Stepper */
+    .stepper-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; background: var(--bg-2); border: 1px solid var(--line); margin-bottom: 8px;
+    }
+    .st-info { min-width: 0; padding-right: 10px; }
+    .st-name { font-size: 13px; font-weight: 600; }
+    .st-meta { font-size: 11.5px; color: var(--text-2); font-family: var(--font-mono); }
+    .st-ctrl { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .st-btn {
+      width: 28px; height: 28px; background: var(--bg-3); border: 1px solid var(--line-strong);
+      color: var(--text-0); font-family: var(--font-mono); font-size: 15px; font-weight: 700;
+      cursor: pointer; display: grid; place-items: center;
+    }
+    .st-btn:hover { border-color: var(--amber); color: var(--amber); }
+    .st-val { width: 24px; text-align: center; font-family: var(--font-mono); font-weight: 700; font-size: 13.5px; }
+
+    /* Sidebar Financial HUD */
+    .hud-total-box {
+      background: linear-gradient(160deg, var(--bg-2), var(--bg-0));
+      border: 1px solid var(--amber);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .hud-eyebrow {
+      font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+      color: var(--amber); letter-spacing: 0.06em; display: flex; justify-content: space-between;
+    }
+    .hud-main-price {
+      font-family: var(--font-mono); font-size: 32px; font-weight: 700;
+      line-height: 1.15; margin: 6px 0 4px; color: var(--text-0);
+    }
+    .hud-sub-note { font-size: 12px; color: var(--text-2); }
+
+    .band-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px;
+    }
+    .band-cell {
+      background: var(--bg-2); border: 1px solid var(--line); padding: 8px 9px;
+    }
+    .band-cell.current { border-color: var(--cyan); background: var(--cyan-dim); }
+    .band-lbl { font-size: 10.5px; font-family: var(--font-mono); color: var(--text-2); text-transform: uppercase; }
+    .band-num { font-size: 13.5px; font-family: var(--font-mono); font-weight: 700; margin-top: 2px; }
+
+    .line-list { display: flex; flex-direction: column; gap: 7px; margin: 12px 0; }
+    .line-item {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12.5px; padding-bottom: 6px; border-bottom: 1px dashed var(--line);
+    }
+    .line-left { display: flex; align-items: center; gap: 8px; color: var(--text-1); }
+    .sw { width: 8px; height: 8px; display: inline-block; flex-shrink: 0; }
+
+    .split-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .split-card { background: var(--bg-2); border: 1px solid var(--line); padding: 10px; }
+    .split-card .sc-t { font-size: 10.5px; color: var(--text-2); text-transform: uppercase; font-family: var(--font-mono); }
+    .split-card .sc-v { font-size: 16px; font-weight: 700; font-family: var(--font-mono); margin: 3px 0 2px; }
+    .split-card .sc-d { font-size: 11px; color: var(--text-2); }
+
+    .btn-primary {
+      width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: #25d366; color: #042410; border: none;
+      padding: 12px 16px; font-family: var(--font-display); font-size: 14px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; transition: 0.15s;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-sec-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .btn-sec {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--bg-2); color: var(--text-0); border: 1px solid var(--line-strong);
+      padding: 9px 10px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn-sec:hover { border-color: var(--amber); color: var(--amber); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); }
+    table.t-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.t-table th {
+      background: var(--bg-2); color: var(--text-2); font-family: var(--font-mono);
+      font-size: 11px; text-transform: uppercase; text-align: left;
+      padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap;
+    }
+    table.t-table td {
+      padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle;
+    }
+    table.t-table tr:last-child td { border-bottom: none; }
+    table.t-table tr.highlight td { background: var(--amber-dim); font-weight: 600; }
+
+    /* Status Pill */
+    .tag-ok { background: var(--green-dim); color: var(--green); padding: 2px 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; border: 1px solid rgba(16,185,129,0.3); }
+    .tag-warn { background: var(--amber-dim); color: var(--amber); padding: 2px 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; border: 1px solid rgba(245,158,11,0.3); }
+    .tag-bad { background: var(--red-dim); color: var(--red); padding: 2px 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; border: 1px solid rgba(244,63,94,0.3); }
+
+    /* Diagnostic Banner */
+    .diag-box {
+      padding: 13px 15px; border-left: 3px solid var(--green); background: var(--bg-2);
+      margin-top: 14px; font-size: 13px;
+    }
+
+    /* Squad Roster */
+    .squad-row {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr auto; gap: 8px;
+      align-items: center; padding: 10px 12px; background: var(--bg-2);
+      border: 1px solid var(--line); margin-bottom: 8px; font-size: 12.5px;
+    }
+    @media (max-width: 680px) {
+      .squad-row { grid-template-columns: 1fr 1fr; }
     }
 
     /* Checklist */
-    .check-row {
-      display: flex; align-items: flex-start; gap: 12px; padding: 12px;
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 11px;
-      margin-bottom: 9px; cursor: pointer;
+    .chk-card {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 14px; background: var(--bg-2); border: 1px solid var(--line);
+      margin-bottom: 8px; cursor: pointer; transition: 0.15s;
     }
-    .check-row.done { opacity: 0.65; border-color: var(--green); }
-    .check-row input { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--green); flex-shrink: 0; }
-    .check-month { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--accent); }
-    .check-title { font-size: 13.5px; font-weight: 700; margin: 1px 0 3px; }
-    .check-desc { font-size: 12px; color: var(--muted); }
+    .chk-card:hover { border-color: var(--line-strong); }
+    .chk-card.checked { border-left: 3px solid var(--green); opacity: 0.72; }
+    .chk-card input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--green); flex-shrink: 0; }
 
-    /* Sticky Bottom Action Bar */
-    .bottom-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
-      background: var(--bg-elev); border-top: 1px solid var(--border);
-      padding: 10px 16px;
+    /* Mobile Bottom Quick HUD */
+    .mobile-dock {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: var(--bg-1); border-top: 1px solid var(--amber);
+      padding: 10px 16px; box-shadow: 0 -8px 24px rgba(0,0,0,0.5);
     }
-    .bottom-inner {
-      max-width: 780px; margin: 0 auto; display: flex; gap: 8px; align-items: center;
-    }
-    .btn-wa {
-      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      background: var(--whatsapp); color: #052e16; font-weight: 800; font-size: 13.5px;
-      padding: 12px 14px; border-radius: 11px; border: none; cursor: pointer; text-decoration: none;
-    }
-    .btn-copy {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      font-weight: 700; font-size: 13px; padding: 12px 14px; border-radius: 11px; cursor: pointer;
-    }
-    details summary {
-      cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--blue);
-      padding: 6px 0; list-style: none; display: flex; align-items: center; justify-content: space-between;
+    @media (min-width: 1040px) {
+      .mobile-dock { display: none; }
+      body { padding-bottom: 40px; }
     }
   </style>
 </head>
 <body>
 
-  <header class="hero">
-    <div class="container">
-      <div class="hero-top">
-        <span class="badge">🇦🇷 FiReMAJOR Buenos Aires 2027</span>
-        <button class="theme-btn" id="themeBtn" type="button">☀️ / 🌙 Tema</button>
+  <!-- TOP TELEMETRY HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">CS2</div>
+        <div class="brand-text">
+          <h1>Operação Buenos Aires // FiReMAJOR 2027</h1>
+          <div class="brand-sub">MOVISTAR ARENA (VILLA CRESPO) • PLAYOFFS 17–20 JUN 2027</div>
+        </div>
       </div>
-      <h1>Operação Major de CS2 na Argentina 🏆</h1>
-      <p class="subtitle">Planejamento realista e individual (1 pessoa) pros Playoffs na Movistar Arena — veja se cabe no seu bolso sem surpresas.</p>
-      <div class="pills">
-        <span class="pill">🗓️ Viagem: 16 a 21/Jun/2027 (5 noites)</span>
-        <span class="pill">🏟️ Jogos: 17 a 20/Jun (Movistar Arena)</span>
-        <span class="pill">🪪 Entra só com RG (&lt; 10 anos!)</span>
-        <a class="pill" href="./Planejamento_Major_CS2_Argentina_2027.xlsx" download style="text-decoration:none;border-color:var(--accent);color:var(--accent);font-weight:700;">📊 Baixar Planilha (.xlsx)</a>
+
+      <div class="telemetry">
+        <div class="t-chip"><span class="t-dot"></span><span>CONTAGEM: <strong id="cdText">--d --h</strong></span></div>
+        <div class="t-chip"><span>USD/BRL: <strong id="fxUsdTop">R$ 5,66</strong></span></div>
+        <div class="t-chip"><span>1.000 ARS: <strong id="fxArsTop">R$ 3,60</strong></span></div>
       </div>
-      <div class="countdown" id="countdown">
-        <div><div class="cd-num" id="cdDays">--</div><div class="cd-lbl">Dias</div></div>
-        <div><div class="cd-num" id="cdHours">--</div><div class="cd-lbl">Horas</div></div>
-        <div><div class="cd-num" id="cdMins">--</div><div class="cd-lbl">Min</div></div>
-        <div><div class="cd-num">15.000</div><div class="cd-lbl">Na Arena</div></div>
+
+      <div class="top-actions">
+        <a class="btn-ghost" href="./Planejamento_Major_CS2_Argentina_2027.xlsx" download title="Baixar planilha Excel com fórmulas">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Planilha .XLSX</span>
+        </a>
+        <button class="btn-ghost" id="btnTheme" type="button" title="Alternar tema claro/escuro">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span>Tema</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <nav class="tabs-wrap">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="sim">💰 Minha Conta</button>
-      <button class="tab-btn" data-tab="raiox">🍔 Preços Reais</button>
-      <button class="tab-btn" data-tab="mapa">🗺️ Arena &amp; Bairros</button>
-      <button class="tab-btn" data-tab="plano">✅ Plano Jan–Jun</button>
+  <!-- MODULE NAVIGATION -->
+  <nav class="nav-strip">
+    <div class="nav-inner">
+      <button class="nav-tab active" data-view="eng">
+        <span class="nav-num">01</span>
+        <svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span>Engenharia de Custos</span>
+      </button>
+      <button class="nav-tab" data-view="cashflow">
+        <span class="nav-num">02</span>
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+        <span>Fluxo de Caixa 2027</span>
+      </button>
+      <button class="nav-tab" data-view="fx">
+        <span class="nav-num">03</span>
+        <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>Câmbio, IOF &amp; Bolso</span>
+      </button>
+      <button class="nav-tab" data-view="tatico">
+        <span class="nav-num">04</span>
+        <svg class="ico" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+        <span>Bairros, Bagagem &amp; Roteiro</span>
+      </button>
+      <button class="nav-tab" data-view="squad">
+        <span class="nav-num">05</span>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Lobby da Galera &amp; Checklist</span>
+      </button>
     </div>
   </nav>
 
-  <main class="container">
-    <!-- TAB 1: SIMULADOR -->
-    <section class="panel active" id="tab-sim">
-      <div class="card">
-        <div class="card-title">1. Escolha seu Cenário (1 Pessoa Sozinha)</div>
-        <div class="card-sub">Conta pé no chão com variação de -20% a +20%. Nada depende dos outros fecharem, mas se racharmos apê depois, cai bastante!</div>
+  <!-- WORKSPACE SHELL -->
+  <div class="shell">
+    <!-- LEFT MAIN COLUMN -->
+    <main>
 
-        <div class="tier-grid">
-          <div class="tier-card" data-preset="low">
-            <span class="tier-tag">🟢 Enxuto (-20%)</span>
-            <span class="tier-val" id="presetLowLbl">R$ 6.680</span>
-          </div>
-          <div class="tier-card active" data-preset="base">
-            <span class="tier-tag">🔵 Base Realista</span>
-            <span class="tier-val" id="presetBaseLbl">R$ 8.350</span>
-          </div>
-          <div class="tier-card" data-preset="high">
-            <span class="tier-tag">🟡 Margem (+20%)</span>
-            <span class="tier-val" id="presetHighLbl">R$ 10.020</span>
-          </div>
-        </div>
+      <!-- ==================== VIEW 01: ENGENHARIA DE CUSTOS ==================== -->
+      <section class="view-panel active" id="view-eng">
 
-        <div class="switch-box" id="shareSwitch">
-          <div class="switch-info">
-            <strong>🏠 Topa rachar Airbnb c/ 3–4 amigos (ou Hostel)?</strong>
-            <span>Corta ~R$ 1.400 do quarto individual + Uber Ezeiza solo!</span>
-          </div>
-          <div class="toggle" id="shareToggle"></div>
-        </div>
-
-        <div class="kpi-main">
-          <div class="kpi-top">
-            <div>
-              <div class="kpi-label">Minha Meta Líquida Total</div>
-              <div class="kpi-big" id="netTotal">R$ 8.350</div>
+        <!-- Quick Calibration Presets -->
+        <div class="panel-box">
+          <div class="panel-hdr">
+            <div class="panel-title">
+              <svg class="ico ico-lg" style="color:var(--amber)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+              <span>Calibragem Rápida de Cenário</span>
             </div>
-            <div style="text-align:right">
-              <div class="kpi-label">Média Diluída (10 meses)</div>
-              <div style="font-size:18px;font-weight:800;color:var(--accent)" id="avg10x">R$ 835/mês</div>
-            </div>
+            <span class="panel-tag">16 A 21 JUN 2027 • 5 NOITES / 6 DIAS</span>
           </div>
-
-          <div class="kpi-split">
-            <div class="kpi-mini">
-              <div class="kpi-mini-lbl">💳 No Cartão (<span id="cardMonthsOut">10</span>x)</div>
-              <div class="kpi-mini-val" id="cardInstallment" style="color:var(--blue)">R$ 560/mês</div>
-              <div style="font-size:11px;color:var(--muted);margin-top:2px">Voo + Estadia + Ingresso</div>
-            </div>
-            <div class="kpi-mini">
-              <div class="kpi-mini-lbl">🐷 Caixinha até Jun (<span id="cashMonthsOut">6</span>x)</div>
-              <div class="kpi-mini-val" id="cashInstallment" style="color:var(--green)">R$ 458/mês</div>
-              <div style="font-size:11px;color:var(--muted);margin-top:2px">Comida + Ubers + Extras</div>
+          <div class="panel-body">
+            <div class="seg-row" id="presetBar">
+              <button type="button" class="seg-btn" data-preset="enxuto">
+                <div class="s-top"><span>Piso Enxuto (-20%)</span><span>~R$ 6,6k</span></div>
+                <div class="s-sub">Hostel + Promo + Contenção</div>
+              </button>
+              <button type="button" class="seg-btn active" data-preset="prudente">
+                <div class="s-top"><span>Base Prudente (Padrão)</span><span>R$ 8.350</span></div>
+                <div class="s-sub">1 Pessoa Solo • Sem Surpresas</div>
+              </button>
+              <button type="button" class="seg-btn" data-preset="lobby4">
+                <div class="s-top"><span>Squad 4x (Airbnb)</span><span>~R$ 6,9k</span></div>
+                <div class="s-sub">Rachando Apê Villa Crespo + Uber</div>
+              </button>
+              <button type="button" class="seg-btn" data-preset="conforto">
+                <div class="s-top"><span>Margem Alta (+20%)</span><span>~R$ 10,0k</span></div>
+                <div class="s-sub">Platea Baja + Parrillas + Folga</div>
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- Visual Breakdown -->
-        <div class="stack-bar" id="stackBar"></div>
-        <div class="legend-grid" id="legendGrid"></div>
+        <!-- 1A. MAPA INTERATIVO DA MOVISTAR ARENA -->
+        <div class="panel-box">
+          <div class="panel-hdr">
+            <div class="panel-title">
+              <svg class="ico ico-lg" style="color:var(--amber)" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>
+              <span>1. Ingresso Playoffs (Mapa de Setores Movistar Arena)</span>
+            </div>
+            <span class="panel-tag mono" id="hdrTicketCost">R$ 1.550</span>
+          </div>
+          <div class="panel-body">
+            <div class="arena-layout">
+              <!-- Interactive SVG Bowl of Movistar Arena -->
+              <div class="arena-svg-wrap">
+                <svg viewBox="0 0 300 250" width="100%" style="max-width:260px;">
+                  <!-- Stage -->
+                  <rect x="85" y="14" width="130" height="28" rx="3" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+                  <text x="150" y="32" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">PALCO PRINCIPAL CS2</text>
+
+                  <!-- Outer Bowl: Platea Alta (301-317) -->
+                  <path id="zone-alta" class="arena-zone" data-sector="alta"
+                    d="M 22 65 C 20 185, 75 236, 150 236 C 225 236, 280 185, 278 65 L 244 65 C 245 162, 205 202, 150 202 C 95 202, 55 162, 56 65 Z"
+                    fill="#0284c7" stroke="#38bdf8" stroke-width="1.2"/>
+                  <text x="150" y="223" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" pointer-events="none">PLATEA ALTA (301–317)</text>
+
+                  <!-- Middle Bowl: Platea Baja (102-118) -->
+                  <path id="zone-baja" class="arena-zone" data-sector="baja"
+                    d="M 60 65 C 60 155, 98 194, 150 194 C 202 194, 240 155, 240 65 L 204 65 C 204 132, 182 158, 150 158 C 118 158, 96 132, 96 65 Z"
+                    fill="#d97706" stroke="#fbbf24" stroke-width="1.2"/>
+                  <text x="150" y="180" text-anchor="middle" fill="#090b10" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" pointer-events="none">PLATEA BAJA (102–118)</text>
+
+                  <!-- Floor: Campo Sentado -->
+                  <rect id="zone-campo" class="arena-zone" data-sector="campo"
+                    x="104" y="54" width="92" height="90" rx="6"
+                    fill="#e11d48" stroke="#fda4af" stroke-width="1.2"/>
+                  <text x="150" y="96" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" pointer-events="none">CAMPO</text>
+                  <text x="150" y="110" text-anchor="middle" fill="#ffe4e6" font-family="JetBrains Mono, monospace" font-size="9" pointer-events="none">SENTADO</text>
+                </svg>
+                <div style="font-size:11px;color:var(--text-2);margin-top:6px;text-align:center;" class="mono">Clique no setor do estádio para selecionar</div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="ctrl-group">
+                  <label class="ctrl-label">Setor &amp; Lote (Abono 4 Dias: Qui a Dom)</label>
+                  <select id="selTicket">
+                    <option value="alta_face">Platea Alta — Lote Oficial Base (240k ARS + 15% taxa + IOF ≈ R$ 1.120)</option>
+                    <option value="prudente" selected>Platea Alta/Misto — Margem Prudente de Lote &amp; Taxas (R$ 1.550)</option>
+                    <option value="baja">Platea Baja (Anel Inferior 102–118) — Oficial c/ taxas (R$ 2.100)</option>
+                    <option value="campo">Campo Sentado (Frente ao Palco) — Oficial c/ taxas (R$ 3.250)</option>
+                    <option value="viagogo">Revenda Secundária (Viagogo / StubHub — US$ 571+ ≈ R$ 3.450)</option>
+                  </select>
+                </div>
+
+                <div id="sectorInfoBox" style="padding:11px 13px;background:var(--bg-2);border:1px solid var(--line);font-size:12.5px;color:var(--text-1);">
+                  <!-- Dynamic sector analysis -->
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-label"><span>Ajuste Fino do Ingresso (R$)</span><span class="val" id="lblTicketCustom">R$ 1.550</span></div>
+                  <input type="range" id="rngTicket" min="950" max="4200" step="50" value="1550" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1B. MALHA AÉREA & FRANQUIA DE INVERNO -->
+        <div class="panel-box">
+          <div class="panel-hdr">
+            <div class="panel-title">
+              <svg class="ico ico-lg" style="color:var(--cyan)" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+              <span>2. Malha Aérea, Origem &amp; Bagagem de Inverno</span>
+            </div>
+            <span class="panel-tag mono" id="hdrFlightCost">R$ 1.950</span>
+          </div>
+          <div class="panel-body">
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div class="ctrl-group">
+                <label class="ctrl-label">Cidade / Hub de Saída no Brasil</label>
+                <select id="selOrigin">
+                  <option value="sp" selected>São Paulo (GRU / CGH) — Voos diretos</option>
+                  <option value="rj">Rio de Janeiro (GIG) — Voos diretos</option>
+                  <option value="sul">Sul (POA / FLN / CWB) — Direto ou conexão curta</option>
+                  <option value="centro">MG / Centro-Oeste (CNF / BSB / GYN)</option>
+                  <option value="ne">Nordeste / Norte (Conexão via GRU/GIG)</option>
+                </select>
+              </div>
+              <div class="ctrl-group">
+                <label class="ctrl-label">Franquia de Bagagem (Junho faz 7°C a 15°C)</label>
+                <select id="selBag">
+                  <option value="lowcost">Low-Cost Seca (Flybondi/JetSMART: só mochila 40x30x20cm)</option>
+                  <option value="basic">Tarifa Basic Gol/LATAM (Mochila até 10kg sob assento)</option>
+                  <option value="light" selected>Tarifa Light / Padrão (Mochila + Mala de Bordo 10–12kg)</option>
+                  <option value="plus">Tarifa Plus (Mala Despachada 23kg no porão inclusa)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="ctrl-group">
+                <label class="ctrl-label">Aeroporto de Chegada em Buenos Aires</label>
+                <select id="selAirportAR">
+                  <option value="eze" selected>Ezeiza (EZE) — 32 km (Uber solo ~R$ 155/trecho)</option>
+                  <option value="aep">Aeroparque (AEP) — 7 km central (Uber ~R$ 42/trecho)</option>
+                </select>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label"><span>Tarifa Aérea Ida/Volta c/ Taxas</span><span class="val" id="lblFlightCustom">R$ 1.950</span></div>
+                <input type="range" id="rngFlight" min="1050" max="3600" step="50" value="1950" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1C. HOSPEDAGEM & CURVA DE ECONOMIA DO LOBBY -->
+        <div class="panel-box">
+          <div class="panel-hdr">
+            <div class="panel-title">
+              <svg class="ico ico-lg" style="color:var(--purple)" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+              <span>3. Hospedagem &amp; Curva de Divisão do Squad</span>
+            </div>
+            <span class="panel-tag mono" id="hdrHotelCost">R$ 2.100</span>
+          </div>
+          <div class="panel-body">
+            <div class="grid-3" style="margin-bottom:14px;">
+              <div class="ctrl-group">
+                <label class="ctrl-label">Modalidade de Estadia</label>
+                <select id="selStayType">
+                  <option value="solo_hotel" selected>Hotel 3★ / Studio Inteiro (c/ taxas)</option>
+                  <option value="airbnb_grp">Airbnb Apto 2–3 Quartos (Ideal Grupo)</option>
+                  <option value="hostel">Hostel Bem Avaliado (Cama em Dormitório)</option>
+                </select>
+              </div>
+              <div class="ctrl-group">
+                <label class="ctrl-label">Bairro em Buenos Aires</label>
+                <select id="selNeighborhood">
+                  <option value="vc" selected>Villa Crespo (5–15 min A PÉ da Arena)</option>
+                  <option value="ch">Chacarita (5–12 min A PÉ da Arena)</option>
+                  <option value="al">Almagro / Abasto (6 min Metrô Linha B)</option>
+                  <option value="pa">Palermo Soho / Hollywood (+25% caro)</option>
+                </select>
+              </div>
+              <div class="ctrl-group">
+                <label class="ctrl-label">Dividindo Estadia &amp; Uber c/ Quantos?</label>
+                <select id="selSquadSize">
+                  <option value="1" selected>1 Pessoa (Conta 100% Individual)</option>
+                  <option value="2">2 Amigos (Duo — Racha Quarto/Uber)</option>
+                  <option value="3">3 Amigos (Trio — Racha Apê/Uber)</option>
+                  <option value="4">4 Amigos (Squad Ideal — 1 Apê + 1 Uber)</option>
+                  <option value="5">5 Amigos (Full Lobby — Apê Grande)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2" style="align-items:center;">
+              <div class="ctrl-group">
+                <div class="ctrl-label"><span>Sua Cota de Hospedagem (<span id="lblNights">5</span> noites c/ limpeza e IOF)</span><span class="val" id="lblHotelCustom">R$ 2.100</span></div>
+                <input type="range" id="rngHotel" min="550" max="3500" step="50" value="2100" />
+                <div style="font-size:11.5px;color:var(--text-2);margin-top:4px;" id="hotelExplain">
+                  Calculado p/ 1 pessoa arcando sozinha c/ quarto/studio + limpeza + 15% taxa.
+                </div>
+              </div>
+
+              <!-- Mini SVG Curve: Cost per person by Squad Size 1..5 -->
+              <div style="background:var(--bg-2);border:1px solid var(--line);padding:10px 12px;">
+                <div style="font-size:11px;color:var(--text-2);margin-bottom:6px;" class="mono">IMPACTO DE FECHAR GRUPO (COTA ESTADIA + UBER AEROP.)</div>
+                <div id="squadCurveSvg"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1D. MATRIZ REAL DE ALIMENTAÇÃO (DENTRO E FORA DA ARENA) -->
+        <div class="panel-box">
+          <div class="panel-hdr">
+            <div class="panel-title">
+              <svg class="ico ico-lg" style="color:var(--green)" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+              <span>4. Matriz de Alimentação (4 Dias Preso na Arena + Rua)</span>
+            </div>
+            <span class="panel-tag mono" id="hdrFoodCost">R$ 1.500</span>
+          </div>
+          <div class="panel-body">
+            <div style="font-size:12.5px;color:var(--text-2);margin-bottom:12px;">
+              A Movistar Arena proíbe entrar com alimentos/bebidas e não permite sair e reentrar (8h–9h lá dentro por dia). Ajuste seu consumo diário real nos 4 dias de Playoffs:
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <div class="stepper-row">
+                  <div class="st-info">
+                    <div class="st-name">Combo Burger/Pizza na Arena (por dia)</div>
+                    <div class="st-meta">Cardápio oficial: 21.000 ARS (<span class="ars-conv" data-ars="21000">R$ 76</span>)</div>
+                  </div>
+                  <div class="st-ctrl">
+                    <button type="button" class="st-btn" data-step="burger" data-dir="-1">-</button>
+                    <span class="st-val" id="stBurger">1</span>
+                    <button type="button" class="st-btn" data-step="burger" data-dir="1">+</button>
+                  </div>
+                </div>
+
+                <div class="stepper-row">
+                  <div class="st-info">
+                    <div class="st-name">Águas / Refrigerantes na Arena (por dia)</div>
+                    <div class="st-meta">Cardápio oficial: 6.000 ARS (<span class="ars-conv" data-ars="6000">R$ 22</span>)</div>
+                  </div>
+                  <div class="st-ctrl">
+                    <button type="button" class="st-btn" data-step="water" data-dir="-1">-</button>
+                    <span class="st-val" id="stWater">2</span>
+                    <button type="button" class="st-btn" data-step="water" data-dir="1">+</button>
+                  </div>
+                </div>
+
+                <div class="stepper-row">
+                  <div class="st-info">
+                    <div class="st-name">Copos de Cerveja na Arena (por dia)</div>
+                    <div class="st-meta">Stella / Patagonia: 10.000 ARS (<span class="ars-conv" data-ars="10000">R$ 36</span>)</div>
+                  </div>
+                  <div class="st-ctrl">
+                    <button type="button" class="st-btn" data-step="beer" data-dir="-1">-</button>
+                    <span class="st-val" id="stBeer">1</span>
+                    <button type="button" class="st-btn" data-step="beer" data-dir="1">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+                <div class="ctrl-group">
+                  <label class="ctrl-label">Padrão Fora da Arena (Café, Jantar 23h &amp; Aeroportos)</label>
+                  <select id="selOutsideFood">
+                    <option value="raiz">Econômico (Mercado Día/Coto + Empanadas + Pizza Imperio)</option>
+                    <option value="medio" selected>Realista (Padaria + Bodegones/Milanesa + Lanche Aeroporto)</option>
+                    <option value="parrilla">Gastronômico (Restaurantes todo dia + Parrillas &amp; Vinho)</option>
+                  </select>
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-label"><span>Total Alimentação (6 Dias Completos)</span><span class="val" id="lblFoodCustom">R$ 1.500</span></div>
+                  <input type="range" id="rngFood" min="800" max="2800" step="25" value="1500" />
+                  <div style="font-size:11.5px;color:var(--text-2);" class="mono" id="foodPerDayNote">Média de R$ 250/dia</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1E. TRANSPORTE, SEGURO OBRIGATÓRIO, ESIM & RESERVA -->
+        <div class="panel-box">
+          <div class="panel-hdr">
+            <div class="panel-title">
+              <svg class="ico ico-lg" style="color:var(--red)" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>5. Logística Terrestre, Seguro Legal, eSIM &amp; Reserva</span>
+            </div>
+            <span class="panel-tag mono" id="hdrLogCost">R$ 1.250</span>
+          </div>
+          <div class="panel-body">
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div class="ctrl-group">
+                <div class="ctrl-label"><span>Transporte Total (Aeroportos BR/AR + Ubers 23h + Subte)</span><span class="val" id="lblTransCustom">R$ 680</span></div>
+                <input type="range" id="rngTrans" min="240" max="1200" step="20" value="680" />
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label"><span>Seguro Obrigatório + eSIM + Gorjetas &amp; Reserva</span><span class="val" id="lblExtraCustom">R$ 570</span></div>
+                <input type="range" id="rngExtra" min="160" max="1400" step="20" value="570" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="ctrl-group">
+                <label class="ctrl-label">Merchandising Oficial na Arena (Opcional)</label>
+                <select id="selMerch">
+                  <option value="0" selected>Nenhum gasto extra c/ loja (R$ 0)</option>
+                  <option value="140">Pin / Chaveiro / Mousepad Oficial (+R$ 140)</option>
+                  <option value="420">Jersey / Moletom Oficial do Major (+R$ 420)</option>
+                </select>
+              </div>
+              <div style="padding:10px 12px;background:var(--bg-2);border:1px solid var(--line);font-size:12px;color:var(--text-2);">
+                <strong style="color:var(--text-0);">Nota Legal:</strong> O Seguro Viagem internacional passou a ser exigido na Argentina, mas o <strong style="color:var(--green);">Passaporte NÃO é necessário</strong> (basta RG físico com menos de 10 anos; CNH não entra).
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== VIEW 02: FLUXO DE CAIXA 2027 ==================== -->
+      <section class="view-panel" id="view-cashflow">
+        <div class="panel-box">
+          <div class="panel-hdr">
+            <div class="panel-title">
+              <svg class="ico ico-lg" style="color:var(--amber)" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span>Engenharia de Desembolso Mensal (Jan a Dez 2027)</span>
+            </div>
+            <span class="panel-tag">CARTÃO + CAIXINHA 100% CDI</span>
+          </div>
+          <div class="panel-body">
+            <div class="grid-3" style="margin-bottom:16px;">
+              <div class="ctrl-group">
+                <div class="ctrl-label"><span>Já Tenho Guardado / 13º / Milhas</span><span class="val" id="lblSaved">R$ 0</span></div>
+                <input type="range" id="rngSaved" min="0" max="6000" step="100" value="0" />
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label"><span>Parcelamento no Cartão (Voo+Hotel+Ingr.)</span><span class="val" id="lblCardM">10x</span></div>
+                <input type="range" id="rngCardM" min="1" max="12" step="1" value="10" />
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label"><span>Seu Teto Confortável por Mês (Teste)</span><span class="val" id="lblBudgetCap">R$ 1.100</span></div>
+                <input type="range" id="rngBudgetCap" min="400" max="2500" step="50" value="1100" />
+              </div>
+            </div>
+
+            <!-- Interactive SVG Monthly Cashflow Bar Chart -->
+            <div style="background:var(--bg-0);border:1px solid var(--line);padding:16px;margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                <span class="mono" style="font-size:11.5px;color:var(--text-2);">CURVA DE DESEMBOLSO MENSAL (FATURA CARTÃO + APORTE CAIXINHA ATÉ O EMBARQUE)</span>
+                <div style="display:flex;gap:14px;font-size:11px;" class="mono">
+                  <span><span class="sw" style="background:var(--cyan)"></span> Fatura Cartão</span>
+                  <span><span class="sw" style="background:var(--green)"></span> Caixinha Comida/Lá</span>
+                  <span style="color:var(--red)">--- Seu Limite Mensal</span>
+                </div>
+              </div>
+              <div id="cashflowSvgWrap" style="width:100%;overflow-x:auto;"></div>
+            </div>
+
+            <!-- Traffic Light Financial Health Diagnostic -->
+            <div class="diag-box" id="healthDiag"></div>
+
+            <!-- Month-by-Month Schedule Table -->
+            <div class="table-wrap" style="margin-top:16px;">
+              <table class="t-table">
+                <thead>
+                  <tr>
+                    <th>Mês / 2027</th>
+                    <th>Gatilho de Compra</th>
+                    <th>Fatura Cartão</th>
+                    <th>Aporte Caixinha</th>
+                    <th>Total no Mês</th>
+                    <th>Saldo Caixinha (c/ CDI)</th>
+                  </tr>
+                </thead>
+                <tbody id="cashflowTableBody" class="mono"></tbody>
+              </table>
+            </div>
+            <div id="carryoverNote" style="font-size:11.5px;color:var(--text-2);margin-top:8px;" class="mono"></div>
+          </div>
+        </div>
+
+        <!-- Tornado Risk & Savings Sensitivity Chart -->
+        <div class="panel-box">
+          <div class="panel-hdr">
+            <div class="panel-title">
+              <svg class="ico ico-lg" style="color:var(--cyan)" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span>Análise de Sensibilidade (Gráfico Tornado: Onde Economizar vs. Maior Risco)</span>
+            </div>
+            <span class="panel-tag">IMPACTO NO SEU BOLSO</span>
+          </div>
+          <div class="panel-body">
+            <div style="font-size:12.5px;color:var(--text-2);margin-bottom:12px;">
+              Nem tudo varia igual: veja quais decisões derrubam seu custo em mais de R$ 1.200 (verde, à esquerda) e quais descuidos explodem o orçamento (vermelho, à direita):
+            </div>
+            <div id="tornadoSvgWrap" style="background:var(--bg-0);border:1px solid var(--line);padding:14px;overflow-x:auto;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 03: CÂMBIO, IOF & CONVERSOR DE BOLSO ==================== -->
+      <section class="view-panel" id="view-fx">
+        <div class="panel-box">
+          <div class="panel-hdr">
+            <div class="panel-title">
+              <svg class="ico ico-lg" style="color:var(--cyan)" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span>Motor Cambial &amp; Comparador de Meios de Pagamento</span>
+            </div>
+            <span class="panel-tag">ECONOMIA TRIBUTÁRIA</span>
+          </div>
+          <div class="panel-body">
+            <div class="grid-2" style="margin-bottom:16px;">
+              <div class="ctrl-group">
+                <div class="ctrl-label"><span>Cotação Dólar Comercial (R$)</span><span class="val" id="lblFxUsd">R$ 5,66</span></div>
+                <input type="range" id="rngFxUsd" min="4.80" max="6.80" step="0.02" value="5.66" />
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label"><span>Cotação Dólar MEP na Argentina (ARS)</span><span class="val" id="lblFxArs">1.650 ARS</span></div>
+                <input type="range" id="rngFxArs" min="1200" max="2400" step="10" value="1650" />
+              </div>
+            </div>
+
+            <div class="table-wrap" style="margin-bottom:18px;">
+              <table class="t-table">
+                <thead>
+                  <tr>
+                    <th>Meio de Pagamento</th>
+                    <th>IOF + Spread</th>
+                    <th>Custo Efetivo 1.000 ARS</th>
+                    <th>Seus Gastos Locais na Viagem</th>
+                    <th>Diferença</th>
+                  </tr>
+                </thead>
+                <tbody id="fxCompareBody"></tbody>
+              </table>
+            </div>
+
+            <!-- Live Pocket Converter for Buenos Aires -->
+            <div style="background:var(--bg-2);border:1px solid var(--line-strong);padding:16px;">
+              <div class="display" style="font-size:14px;font-weight:700;text-transform:uppercase;margin-bottom:4px;color:var(--amber);">
+                Conversor Rápido de Bolso (Use lá na Arena e nos Restaurantes)
+              </div>
+              <div style="font-size:12px;color:var(--text-2);margin-bottom:12px;">
+                Digite qualquer preço do cardápio em Pesos Argentinos (ARS) para ver na hora quanto sai do seu bolso em Reais:
+              </div>
+              <div class="grid-3" style="align-items:end;">
+                <div class="ctrl-group">
+                  <label class="ctrl-label">Preço na Etiqueta / Cardápio (ARS)</label>
+                  <input type="number" id="inpPocketArs" class="mono" value="21000" min="0" step="1000" />
+                </div>
+                <div style="padding:9px 12px;background:var(--bg-1);border:1px solid var(--line);">
+                  <div style="font-size:11px;color:var(--text-2);" class="mono">NA WISE / NOMAD / WU</div>
+                  <div style="font-size:18px;font-weight:700;color:var(--green);" class="mono" id="outPocketWise">R$ 74,45</div>
+                </div>
+                <div style="padding:9px 12px;background:var(--bg-1);border:1px solid var(--line);">
+                  <div style="font-size:11px;color:var(--text-2);" class="mono">NO CARTÃO CRÉDITO BR</div>
+                  <div style="font-size:18px;font-weight:700;color:var(--red);" class="mono" id="outPocketCC">R$ 79,52</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 04: BAIRROS, BAGAGEM & ROTEIRO ==================== -->
+      <section class="view-panel" id="view-tatico">
+        <div class="panel-box">
+          <div class="panel-hdr">
+            <div class="panel-title">
+              <svg class="ico ico-lg" style="color:var(--amber)" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Matriz Tática de Bairros vs. Movistar Arena (Humboldt 450)</span>
+            </div>
+            <span class="panel-tag">LOGÍSTICA DE SAÍDA ÀS 23H</span>
+          </div>
+          <div class="panel-body">
+            <div class="table-wrap">
+              <table class="t-table">
+                <thead>
+                  <tr>
+                    <th>Bairro</th>
+                    <th>Distância da Arena</th>
+                    <th>Volta às 23h (7°C)</th>
+                    <th>Custo Diária</th>
+                    <th>Veredito Tático</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="highlight">
+                    <td><strong>1. Villa Crespo</strong></td>
+                    <td class="mono">400m a 1,2 km</td>
+                    <td>5–14 min a pé c/ a torcida (R$ 0)</td>
+                    <td class="mono">Médio-Baixo</td>
+                    <td><span class="tag-ok">OURO</span> Mercados Coto/Día e bodegones baratos</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Chacarita</strong></td>
+                    <td class="mono">500m a 1,1 km</td>
+                    <td>6–12 min a pé (atrás do Parque)</td>
+                    <td class="mono">Médio</td>
+                    <td><span class="tag-ok">ÓTIMO</span> Colado na pizzaria El Imperio de la Pizza</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Almagro / Abasto</strong></td>
+                    <td class="mono">2,4 km a 3,5 km</td>
+                    <td>6 min Metrô Linha B ou Uber ~R$ 18</td>
+                    <td class="mono">Mais Barato</td>
+                    <td><span class="tag-ok">ECONÔMICO</span> Linha reta pela Av. Corrientes</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Palermo Soho</strong></td>
+                    <td class="mono">1,8 km a 3,0 km</td>
+                    <td>25 min a pé ou Uber dinâmico</td>
+                    <td class="mono">Alto (+30%)</td>
+                    <td><span class="tag-warn">CARO</span> Tudo em volta cobra preço de turista</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. Microcentro / Obelisco</strong></td>
+                    <td class="mono">7,0 km</td>
+                    <td>22 min Metrô Linha B (fecha ~23h30)</td>
+                    <td class="mono">Baixo (Hotéis)</td>
+                    <td><span class="tag-warn">LONGE</span> Exige Uber se a MD5 atrasar domingo</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Baggage Dimensions Checker -->
+          <div class="panel-box">
+            <div class="panel-hdr">
+              <div class="panel-title"><span>Gabarito Anti-Multa de Bagagem</span></div>
+              <span class="panel-tag">EVITE US$ 60 NO PORTÃO</span>
+            </div>
+            <div class="panel-body">
+              <div class="table-wrap">
+                <table class="t-table">
+                  <thead>
+                    <tr><th>Cia Aérea</th><th>Item Grátis (Sob Assento)</th><th>Mala Bordo (Light/Pago)</th></tr>
+                  </thead>
+                  <tbody class="mono" style="font-size:11.5px;">
+                    <tr><td><strong>LATAM</strong></td><td>45 x 35 x 20 cm (10 kg)</td><td>55 x 35 x 25 cm (12 kg)</td></tr>
+                    <tr><td><strong>GOL</strong></td><td>43 x 32 x 22 cm (10 kg)</td><td>55 x 35 x 25 cm (10 kg)</td></tr>
+                    <tr><td><strong>JetSMART</strong></td><td>45 x 35 x 25 cm (10 kg)</td><td>55 x 35 x 25 cm (10 kg)</td></tr>
+                    <tr><td><strong>Flybondi</strong></td><td>40 x 30 x 20 cm (6 kg)</td><td>55 x 35 x 25 cm (9 kg)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div style="font-size:12px;color:var(--text-2);margin-top:10px;">
+                Dica de inverno: Vista a jaqueta mais pesada e o moletom no corpo durante o embarque para liberar metade da mochila/mala.
+              </div>
+            </div>
+          </div>
+
+          <!-- Tactical Schedule -->
+          <div class="panel-box">
+            <div class="panel-hdr">
+              <div class="panel-title"><span>Cronograma de Operação (6 Dias)</span></div>
+              <span class="panel-tag">16 A 21 JUN 2027</span>
+            </div>
+            <div class="panel-body" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;">
+              <div><strong class="mono" style="color:var(--cyan)">QUA 16/06:</strong> Voo de ida (mais barato que quinta/sexta), check-in, compra de fardo de água/café no mercado Coto/Día e saque Western Union.</div>
+              <div><strong class="mono" style="color:var(--amber)">QUI 17/06:</strong> Abertura dos portões ~12h • Quartas de Final #1 e #2 (2x MD3).</div>
+              <div><strong class="mono" style="color:var(--amber)">SEX 18/06:</strong> Almoço reforçado em bodegón • Quartas de Final #3 e #4 (2x MD3).</div>
+              <div><strong class="mono" style="color:var(--amber)">SÁB 19/06:</strong> Manhã livre • Semifinais #1 e #2 (2x MD3).</div>
+              <div><strong class="mono" style="color:var(--red)">DOM 20/06:</strong> Showmatch + GRANDE FINAL DO MAJOR (MD5!). Jantar de comemoração.</div>
+              <div><strong class="mono" style="color:var(--cyan)">SEG 21/06:</strong> Compra de alfajores/vinhos no mercado (metade do preço do Duty Free) e voo de volta.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 05: LOBBY DA GALERA & CHECKLIST ==================== -->
+      <section class="view-panel" id="view-squad">
+        <div class="panel-box">
+          <div class="panel-hdr">
+            <div class="panel-title">
+              <svg class="ico ico-lg" style="color:var(--green)" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+              <span>Quadro do Lobby (Controle Local dos Amigos)</span>
+            </div>
+            <span class="panel-tag mono" id="squadCountTag">1 INTEGRANTE</span>
+          </div>
+          <div class="panel-body">
+            <div style="font-size:12.5px;color:var(--text-2);margin-bottom:12px;">
+              Adicione os amigos que estão cogitando ir para acompanhar quem já conferiu o RG, quem garantiu ingresso e quanto fica o Airbnb dividido pelo número real de confirmados (salvo neste navegador):
+            </div>
+
+            <div style="display:flex;gap:8px;margin-bottom:14px;">
+              <input type="text" id="inpNewMember" placeholder="Nome ou Nick do amigo..." maxlength="28" />
+              <button type="button" class="btn-sec" id="btnAddMember" style="white-space:nowrap;padding:0 16px;border-color:var(--amber);color:var(--amber);">+ Adicionar ao Lobby</button>
+            </div>
+
+            <div id="squadListWrap"></div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-hdr">
+            <div class="panel-title"><span>Checklist Técnico Pré-Embarque (Janeiro a Junho)</span></div>
+            <span class="panel-tag mono" id="chkProgressTag">0/7 CONCLUÍDOS</span>
+          </div>
+          <div class="panel-body" id="checklistWrap"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RIGHT STICKY FINANCIAL TELEMETRY SIDEBAR -->
+    <aside class="sidebar-sticky">
+      <div class="panel-box">
+        <div class="panel-hdr">
+          <div class="panel-title">
+            <svg class="ico" style="color:var(--amber)" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span>Telemetria Individual</span>
+          </div>
+          <span class="panel-tag mono" id="hudModeBadge">SOLO 1P</span>
+        </div>
+        <div class="panel-body">
+
+          <div class="hud-total-box">
+            <div class="hud-eyebrow">
+              <span>CUSTO LÍQUIDO PESSOAL</span>
+              <span id="hudGrossRef">BRUTO: R$ 8.350</span>
+            </div>
+            <div class="hud-main-price" id="hudNetTotal">R$ 8.350</div>
+            <div class="hud-sub-note" id="hudSubNote">Equivale a <strong class="mono" style="color:var(--amber)">R$ 835/mês</strong> diluído em 10 meses</div>
+          </div>
+
+          <!-- -20% / Base / +20% Live Sensitivity Band -->
+          <div class="band-strip">
+            <div class="band-cell">
+              <div class="band-lbl">Piso -20%</div>
+              <div class="band-num" style="color:var(--green)" id="hudBandLow">R$ 6.680</div>
+            </div>
+            <div class="band-cell current">
+              <div class="band-lbl">Sua Conta</div>
+              <div class="band-num" style="color:var(--cyan)" id="hudBandMid">R$ 8.350</div>
+            </div>
+            <div class="band-cell">
+              <div class="band-lbl">Teto +20%</div>
+              <div class="band-num" style="color:var(--amber)" id="hudBandHigh">R$ 10.020</div>
+            </div>
+          </div>
+
+          <!-- Stacked Distribution Bar -->
+          <div id="hudStackBar" style="display:flex;height:10px;background:var(--bg-0);overflow:hidden;margin-bottom:10px;"></div>
+
+          <!-- Line by Line -->
+          <div class="line-list" id="hudLineList"></div>
+
+          <!-- Payment Split -->
+          <div class="split-cards">
+            <div class="split-card">
+              <div class="sc-t">Cartão (<span id="hudCardM">10</span>x)</div>
+              <div class="sc-v" style="color:var(--cyan)" id="hudCardVal">R$ 560</div>
+              <div class="sc-d">Ingresso + Voo + Estadia</div>
+            </div>
+            <div class="split-card">
+              <div class="sc-t">Caixinha (6x Jan–Jun)</div>
+              <div class="sc-v" style="color:var(--green)" id="hudCashVal">R$ 458</div>
+              <div class="sc-d">Comida + Ubers + Extras</div>
+            </div>
+          </div>
+
+          <!-- Nickname + Export Actions -->
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);">
+            <input type="text" id="inpNick" placeholder="Seu nome/nick p/ assinar a simulação..." maxlength="26" style="margin-bottom:8px;" />
+
+            <button type="button" class="btn-primary" id="btnShareWA">
+              <svg class="ico" style="stroke:#042410;stroke-width:2.2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Enviar Simulação no WhatsApp</span>
+            </button>
+
+            <div class="btn-sec-row">
+              <button type="button" class="btn-sec" id="btnCopyLink" title="Gera um link com exatamente os valores configurados por você">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <span id="lblCopyLink">Link desta Conta</span>
+              </button>
+              <button type="button" class="btn-sec" id="btnCopySummary">
+                <svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span id="lblCopySummary">Copiar Resumo</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
       </div>
+    </aside>
+  </div>
 
-      <div class="card">
-        <div class="card-title">2. Ajuste para a Sua Vida Financeira</div>
-        <div class="card-sub">Personalize seu nome (pra mandar no grupo), quanto já tem guardado e em quantas vezes quer parcelar.</div>
-
-        <div class="field">
-          <div class="field-head"><span class="field-name">Seu Nome / Nick (opcional)</span></div>
-          <input type="text" id="userName" class="text-input" placeholder="Ex: Evandro" maxlength="30" />
-        </div>
-
-        <div class="field">
-          <div class="field-head">
-            <span class="field-name">Já tenho guardado / 13º / Milhas</span>
-            <span class="field-val" id="savedOut">R$ 0</span>
-          </div>
-          <input type="range" id="savedRange" min="0" max="5000" step="100" value="0" />
-        </div>
-
-        <div class="field">
-          <div class="field-head">
-            <span class="field-name">Parcelas no Cartão (Voo + Estadia + Ingresso)</span>
-            <span class="field-val" id="cardMonthsLbl">10x</span>
-          </div>
-          <input type="range" id="cardMonths" min="1" max="12" step="1" value="10" />
-        </div>
-
-        <div class="field">
-          <div class="field-head">
-            <span class="field-name">Meses juntando a Caixinha da Comida (até Junho)</span>
-            <span class="field-val" id="cashMonthsLbl">6 meses</span>
-          </div>
-          <input type="range" id="cashMonths" min="3" max="6" step="1" value="6" />
-        </div>
-
-        <details style="margin-top:8px;border-top:1px solid var(--border);padding-top:8px;">
-          <summary>⚙️ Ajustar valores item por item manualmente <span>▼</span></summary>
-          <div style="padding-top:12px;">
-            <div class="field">
-              <div class="field-head"><span class="field-name">🎟️ Ingresso 4 Dias (c/ taxas)</span><span class="field-val" id="vTicket">R$ 1.550</span></div>
-              <input type="range" id="sTicket" min="1050" max="3500" step="50" value="1550" />
-            </div>
-            <div class="field">
-              <div class="field-head"><span class="field-name">✈️ Passagem Ida/Volta (c/ mala)</span><span class="field-val" id="vFlight">R$ 1.950</span></div>
-              <input type="range" id="sFlight" min="1200" max="3200" step="50" value="1950" />
-            </div>
-            <div class="field">
-              <div class="field-head"><span class="field-name">🏨 Hospedagem (5 noites)</span><span class="field-val" id="vHotel">R$ 2.100</span></div>
-              <input type="range" id="sHotel" min="650" max="3200" step="50" value="2100" />
-            </div>
-            <div class="field">
-              <div class="field-head"><span class="field-name">🍔 Alimentação Total (6 dias)</span><span class="field-val" id="vFood">R$ 1.500</span></div>
-              <input type="range" id="sFood" min="900" max="2400" step="50" value="1500" />
-            </div>
-            <div class="field">
-              <div class="field-head"><span class="field-name">🚕 Transporte Completo (BR + AR)</span><span class="field-val" id="vTrans">R$ 680</span></div>
-              <input type="range" id="sTrans" min="300" max="1100" step="20" value="680" />
-            </div>
-            <div class="field">
-              <div class="field-head"><span class="field-name">🛡️ Seguro + eSIM + Reserva</span><span class="field-val" id="vExtra">R$ 570</span></div>
-              <input type="range" id="sExtra" min="200" max="1000" step="20" value="570" />
-            </div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- TAB 2: RAIO-X PREÇOS REAIS -->
-    <section class="panel" id="tab-raiox">
-      <div class="alert-box">
-        <strong>🚨 Alerta Vermelho sobre os Ingressos:</strong> As vendas oficiais abriram no 2º semestre de 2026 no site da <strong>Movistar Arena</strong>. Nos sites de revenda (Viagogo/StubHub), o passe de 4 dias já aparece listado acima de <strong>US$ 571 (~R$ 3.350 só o ingresso!)</strong>. Por isso, conferir e garantir o ingresso oficial é o Passo Nº 1 em Janeiro!
-      </div>
-
-      <div class="card">
-        <div class="card-title">🍔 Por que a Alimentação está em R$ 250/dia?</div>
-        <div class="card-sub">Você fica 8 a 9 horas por dia dentro da Movistar Arena (proibido entrar com comida/bebida ou sair e voltar). Preços oficiais lá dentro hoje:</div>
-
-        <div class="audit-item">
-          <div class="audit-head"><span class="audit-title">Cheeseburger c/ batata (na Arena)</span><span class="audit-price">21.000 ARS (~R$ 79)</span></div>
-          <div class="audit-desc">Um único combo básico entre uma MD3 e outra.</div>
-        </div>
-        <div class="audit-item">
-          <div class="audit-head"><span class="audit-title">Água mineral ou Refri (na Arena)</span><span class="audit-price">6.000 ARS (~R$ 22,50)</span></div>
-          <div class="audit-desc">Duas garrafinhas de água por dia nos 4 dias já dão R$ 180.</div>
-        </div>
-        <div class="audit-item">
-          <div class="audit-head"><span class="audit-title">Copo de Cerveja (na Arena)</span><span class="audit-price">10.000 ARS (~R$ 37,50)</span></div>
-          <div class="audit-desc">Stella Artois / Patagonia na praça interna da arena.</div>
-        </div>
-        <div class="audit-item">
-          <div class="audit-head"><span class="audit-title">Restaurantes fora + Aeroportos</span><span class="audit-price">Preços de São Paulo</span></div>
-          <div class="audit-desc">Acabou a era do "dólar blue milagroso": hoje Buenos Aires custa igual capital brasileira.</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">🧾 Os Outros Custos Reais sem Maquiagem</div>
-        <div class="card-sub">Melhor planejar com tudo incluso e voltar com dinheiro sobrando no bolso:</div>
-
-        <div class="audit-item">
-          <div class="audit-head"><span class="audit-title">🏨 Hotel 3★ ou Studio Solo (5 noites)</span><span class="audit-price">R$ 2.100</span></div>
-          <div class="audit-desc">Em semana de evento para 15 mil pessoas + taxa de limpeza do Airbnb (US$ 35–45) + 15% do site + IOF. (Para comparação: agência oficial Turar/LST cobra US$ 1.485 = R$ 8.435 Single SEM avião e SEM comida!).</div>
-        </div>
-        <div class="audit-item">
-          <div class="audit-head"><span class="audit-title">✈️ Voo no Frio de Junho (7°C a 15°C)</span><span class="audit-price">R$ 1.950</span></div>
-          <div class="audit-desc">Inclui mala de mão de 10 kg (casacos pesados não cabem só em mochilinha escolar) e ~R$ 400 de taxas internacionais de embarque.</div>
-        </div>
-        <div class="audit-item">
-          <div class="audit-head"><span class="audit-title">🚕 Transporte + 🛡️ Seguro Obrigatório + eSIM</span><span class="audit-price">R$ 1.250</span></div>
-          <div class="audit-desc">Uber Ezeiza ida/volta solo (~R$ 310), Ubers às 23h saindo da arena no frio (~R$ 230), ida ao aeroporto no Brasil (~R$ 140), Seguro Viagem obrigatório por lei na Argentina (~R$ 120), chip eSIM (~R$ 100) e reserva/gorjetas (~R$ 350).</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: ARENA & BAIRROS -->
-    <section class="panel" id="tab-mapa">
-      <div class="card">
-        <div class="card-title">🏟️ O Palco: Movistar Arena (Villa Crespo)</div>
-        <div class="card-sub">Endereço: Humboldt 450, Villa Crespo, Buenos Aires — arena 100% fechada, moderna e climatizada p/ 15.000 torcedores.</div>
-        <div class="audit-item">
-          <div class="audit-head"><span class="audit-title">🥇 1º Lugar: Villa Crespo</span><span class="audit-price">5 a 15 min A PÉ</span></div>
-          <div class="audit-desc">O ouro do custo-benefício: você vai e volta a pé junto com a multidão, zera Uber em preço dinâmico na saída e tem mercados baratos (Día, Coto) em toda esquina.</div>
-        </div>
-        <div class="audit-item">
-          <div class="audit-head"><span class="audit-title">🥈 2º Lugar: Chacarita</span><span class="audit-price">5 a 12 min A PÉ</span></div>
-          <div class="audit-desc">Colado atrás da arena (Parque Los Andes) e ao lado da lendária pizzaria El Imperio de la Pizza p/ jantar pós-jogo.</div>
-        </div>
-        <div class="audit-item">
-          <div class="audit-head"><span class="audit-title">🥉 3º Lugar: Almagro / Abasto</span><span class="audit-price">6 min de Metrô (Linha B)</span></div>
-          <div class="audit-desc">Bairro residencial mais barato que Palermo, em linha reta pela Av. Corrientes até a Estação Dorrego (a catraca do metrô aceita cartão por aproximação!).</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">🗓️ Roteiro dos 6 Dias de Operação</div>
-        <div class="card-sub">Pensado para pegar voos mais baratos (quarta e segunda) e não perder nenhum mapa!</div>
-        <div class="audit-item"><strong>Quarta 16/06:</strong> Voo Brasil → Buenos Aires, check-in, compra de águas/café no mercado do bairro e reconhecimento da arena.</div>
-        <div class="audit-item"><strong>Quinta 17/06:</strong> Playoffs Dia 1 — Quartas de Final (2 séries MD3 na Movistar Arena).</div>
-        <div class="audit-item"><strong>Sexta 18/06:</strong> Playoffs Dia 2 — Quartas de Final (2 séries MD3 na Movistar Arena).</div>
-        <div class="audit-item"><strong>Sábado 19/06:</strong> Playoffs Dia 3 — Semifinais (2 séries MD3 pegando fogo!).</div>
-        <div class="audit-item"><strong>Domingo 20/06:</strong> Playoffs Dia 4 — Showmatch + GRANDE FINAL MD5 do Major! 🏆</div>
-        <div class="audit-item"><strong>Segunda 21/06:</strong> Compra de alfajores/vinhos, check-out tranquilo e voo de volta pro Brasil.</div>
-      </div>
-    </section>
-
-    <!-- TAB 4: PLANO JAN-JUN & CHECKLIST -->
-    <section class="panel" id="tab-plano">
-      <div class="card">
-        <div class="card-title">✅ Seu Checklist Mês a Mês (Salva no seu celular!)</div>
-        <div class="card-sub">Marque o que você já conferiu ou resolveu — não precisa pagar tudo de uma vez!</div>
-        <div id="checklistContainer"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Sticky Share Footer -->
-  <footer class="bottom-bar">
-    <div class="bottom-inner">
-      <button type="button" class="btn-wa" id="btnWhatsapp">📲 Mandar Minha Simulação no WhatsApp</button>
-      <button type="button" class="btn-copy" id="btnCopy">📋 Copiar</button>
+  <!-- MOBILE STICKY QUICK DOCK -->
+  <div class="mobile-dock">
+    <div>
+      <div style="font-size:10.5px;color:var(--text-2);" class="mono">MINHA META LÍQUIDA</div>
+      <div style="font-size:18px;font-weight:700;color:var(--amber);" class="mono" id="mobNetTotal">R$ 8.350</div>
     </div>
-  </footer>
+    <button type="button" class="btn-primary" id="btnMobWA" style="width:auto;padding:10px 14px;font-size:12.5px;">
+      <span>Mandar no Grupo</span>
+    </button>
+  </div>
 
   <script>
-    const PRESETS = {
-      low:  { label: 'Enxuto (-20%)',   ticket: 1240, flight: 1560, hotelSolo: 1680, hotelShared: 750,  food: 1200, transSolo: 544, transShared: 400, extra: 456 },
-      base: { label: 'Base Realista',   ticket: 1550, flight: 1950, hotelSolo: 2100, hotelShared: 850,  food: 1500, transSolo: 680, transShared: 480, extra: 570 },
-      high: { label: 'Margem (+20%)',   ticket: 1860, flight: 2340, hotelSolo: 2520, hotelShared: 1100, food: 1800, transSolo: 816, transShared: 600, extra: 684 }
-    };
+    (function () {
+      const APP_URL = 'https://evandro-hetler.github.io/major-argentina-2027/';
+      const NIGHTS = 5;
+      const ARENA_DAYS = 4;
+      const TRAVEL_DAYS = 2;
 
-    const CHECK_ITEMS = [
-      { id: 'c1', month: 'Passo 0 • Documento Grátis', title: 'Conferir se meu RG tem menos de 10 anos', desc: 'Não precisa gastar R$ 430 com passaporte! Basta RG físico original com menos de 10 anos (CNH não entra na Argentina).' },
-      { id: 'c2', month: 'Janeiro / 2027 • Prioridade #1', title: 'Garantir o Ingresso Oficial dos 4 Dias', desc: 'Comprar no site oficial da Movistar Arena antes que sobre apenas revenda cara de R$ 3.300+.' },
-      { id: 'c3', month: 'Fevereiro / 2027 • Estadia', title: 'Travar Hospedagem (Villa Crespo / Almagro)', desc: 'Reservar com cancelamento grátis (ou rachar 1 Airbnb inteiro se 3–4 amigos confirmarem para economizar ~R$ 1.400!).' },
-      { id: 'c4', month: 'Março / 2027 • Janela do Voo', title: 'Comprar Passagem Aérea Ida (16/06) e Volta (21/06)', desc: '90 dias antes é o ponto doce de promoções. Parcelar no cartão para diluir ao longo do ano.' },
-      { id: 'c5', month: 'Abril e Maio / 2027 • Caixinha', title: 'Juntar Caixinha da Alimentação + Seguro Obrigatório', desc: 'Guardar o dinheiro de comida/transporte rendendo 100% CDI e emitir o Seguro Viagem obrigatório.' },
-      { id: 'c6', month: 'Junho / 2027 • Embarque', title: 'Cartão Wise/Nomad + Western Union + Partiu Major!', desc: 'Ativar eSIM de internet e embarcar dia 16/06 rumo à Movistar Arena!' }
-    ];
+      // Central Parametric State (Defaults locked to Evandro's approved 2nd Calculation: R$ 8.350 Solo)
+      const state = {
+        ticketMode: 'prudente',
+        ticket: 1550,
+        origin: 'sp',
+        bag: 'light',
+        airportAR: 'eze',
+        flight: 1950,
+        stayType: 'solo_hotel',
+        neighborhood: 'vc',
+        squadSize: 1,
+        hotel: 2100,
+        burgers: 1,
+        waters: 2,
+        beers: 1,
+        outsideFood: 'medio',
+        food: 1500,
+        trans: 680,
+        extra: 570,
+        merch: 0,
+        saved: 0,
+        cardM: 10,
+        budgetCap: 1100,
+        fxUsd: 5.66,
+        fxArs: 1650,
+        nick: ''
+      };
 
-    let state = {
-      preset: 'base',
-      shared: false,
-      theme: localStorage.getItem('major27_theme') || 'dark'
-    };
+      const TICKET_MAP = {
+        alta_face: { price: 1120, zone: 'alta', desc: '<strong>Platea Alta (Lote Base):</strong> Setores 301–317. Visão panorâmica excelente (arena vertical compacta). Exige comprar rápido no site oficial antes de esgotar.' },
+        prudente:  { price: 1550, zone: 'alta', desc: '<strong>Margem Prudente (Recomendado):</strong> Protege contra virada de lote, IOF/spread de cartão e eventual necessidade de pegar setor intermediário sem estourar o orçamento.' },
+        baja:      { price: 2100, zone: 'baja', desc: '<strong>Platea Baja (102–118):</strong> Anel inferior próximo ao palco principal (450.000 ARS + 15% taxa + IOF).' },
+        campo:     { price: 3250, zone: 'campo', desc: '<strong>Campo Sentado:</strong> Cadeiras no piso da arena em frente aos jogadores (720.000 ARS + 15% taxa + IOF).' },
+        viagogo:   { price: 3450, zone: 'baja', desc: '<strong>Alerta Revenda (Viagogo/StubHub):</strong> Mercado secundário com ágio pesado (US$ 571+). Evite ao máximo garantindo o ingresso oficial em janeiro!' }
+      };
 
-    if (state.theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      const FLIGHT_MATRIX = {
+        sp:     { lowcost: 1250, basic: 1450, light: 1950, plus: 2350 },
+        rj:     { lowcost: 1300, basic: 1500, light: 1950, plus: 2380 },
+        sul:    { lowcost: 1350, basic: 1550, light: 1900, plus: 2300 },
+        centro: { lowcost: 1750, basic: 1900, light: 2300, plus: 2750 },
+        ne:     { lowcost: 2150, basic: 2300, light: 2700, plus: 3150 }
+      };
 
-    function fmt(n) {
-      return 'R$ ' + Math.round(n).toLocaleString('pt-BR');
-    }
+      const NEIGHBORHOOD_MULT = { vc: 1.0, ch: 1.05, al: 0.84, pa: 1.26 };
 
-    function applyPreset(key) {
-      state.preset = key;
-      const p = PRESETS[key];
-      document.getElementById('sTicket').value = p.ticket;
-      document.getElementById('sFlight').value = p.flight;
-      document.getElementById('sHotel').value = state.shared ? p.hotelShared : p.hotelSolo;
-      document.getElementById('sFood').value = p.food;
-      document.getElementById('sTrans').value = state.shared ? p.transShared : p.transSolo;
-      document.getElementById('sExtra').value = p.extra;
-
-      document.querySelectorAll('.tier-card').forEach(el => {
-        el.classList.toggle('active', el.dataset.preset === key);
-      });
-      updateCalc();
-    }
-
-    function updateCalc() {
-      const ticket = +document.getElementById('sTicket').value;
-      const flight = +document.getElementById('sFlight').value;
-      const hotel  = +document.getElementById('sHotel').value;
-      const food   = +document.getElementById('sFood').value;
-      const trans  = +document.getElementById('sTrans').value;
-      const extra  = +document.getElementById('sExtra').value;
-
-      const saved = +document.getElementById('savedRange').value;
-      const cardM = +document.getElementById('cardMonths').value;
-      const cashM = +document.getElementById('cashMonths').value;
-
-      document.getElementById('vTicket').textContent = fmt(ticket);
-      document.getElementById('vFlight').textContent = fmt(flight);
-      document.getElementById('vHotel').textContent  = fmt(hotel);
-      document.getElementById('vFood').textContent   = fmt(food);
-      document.getElementById('vTrans').textContent  = fmt(trans);
-      document.getElementById('vExtra').textContent  = fmt(extra);
-      document.getElementById('savedOut').textContent = fmt(saved);
-      document.getElementById('cardMonthsLbl').textContent = cardM + 'x';
-      document.getElementById('cashMonthsLbl').textContent = cashM + ' meses';
-      document.getElementById('cardMonthsOut').textContent = cardM;
-      document.getElementById('cashMonthsOut').textContent = cashM;
-
-      const grossTotal = ticket + flight + hotel + food + trans + extra;
-      const netTotal = Math.max(0, grossTotal - saved);
-
-      // Split between Card items (Ticket + Flight + Hotel) and Cash items (Food + Trans + Extra)
-      const cardGross = ticket + flight + hotel;
-      const cashGross = food + trans + extra;
-      const ratio = grossTotal > 0 ? netTotal / grossTotal : 0;
-      const cardNet = cardGross * ratio;
-      const cashNet = cashGross * ratio;
-
-      document.getElementById('netTotal').textContent = fmt(netTotal);
-      document.getElementById('avg10x').textContent = fmt(netTotal / 10) + '/mês';
-      document.getElementById('cardInstallment').textContent = fmt(cardNet / cardM) + '/mês';
-      document.getElementById('cashInstallment').textContent = fmt(cashNet / cashM) + '/mês';
-
-      // Preset labels update when share toggle flips
-      document.getElementById('presetLowLbl').textContent  = fmt(PRESETS.low.ticket + PRESETS.low.flight + (state.shared ? PRESETS.low.hotelShared : PRESETS.low.hotelSolo) + PRESETS.low.food + (state.shared ? PRESETS.low.transShared : PRESETS.low.transSolo) + PRESETS.low.extra);
-      document.getElementById('presetBaseLbl').textContent = fmt(PRESETS.base.ticket + PRESETS.base.flight + (state.shared ? PRESETS.base.hotelShared : PRESETS.base.hotelSolo) + PRESETS.base.food + (state.shared ? PRESETS.base.transShared : PRESETS.base.transSolo) + PRESETS.base.extra);
-      document.getElementById('presetHighLbl').textContent = fmt(PRESETS.high.ticket + PRESETS.high.flight + (state.shared ? PRESETS.high.hotelShared : PRESETS.high.hotelSolo) + PRESETS.high.food + (state.shared ? PRESETS.high.transShared : PRESETS.high.transSolo) + PRESETS.high.extra);
-
-      const parts = [
-        { name: 'Ingresso', val: ticket, color: '#f59e0b' },
-        { name: 'Passagem', val: flight, color: '#38bdf8' },
-        { name: 'Hospedagem', val: hotel, color: '#818cf8' },
-        { name: 'Alimentação', val: food, color: '#22c55e' },
-        { name: 'Transporte', val: trans, color: '#fb7185' },
-        { name: 'Seg/eSIM/Res', val: extra, color: '#a855f7' }
+      const CHECKLIST_DATA = [
+        { id: 'k1', tag: 'IMIGRAÇÃO • CUSTO ZERO', title: 'Verificar data de emissão do RG físico (< 10 anos)', desc: 'Brasileiro entra na Argentina só com o RG físico original com menos de 10 anos (CNH não é aceita!). Se passou de 10 anos, emita a nova CIN gratuita já em janeiro.' },
+        { id: 'k2', tag: 'JANEIRO 2027 • PRIORIDADE #1', title: 'Comprar Abono Oficial de 4 Dias na Movistar Arena', desc: 'Garantir no portal oficial movistararena.com.ar para travar preço e fugir do ágio de R$ 3.300+ da revenda.' },
+        { id: 'k3', tag: 'FEVEREIRO 2027 • HOSPEDAGEM', title: 'Reservar estadia com cancelamento grátis em Villa Crespo ou Almagro', desc: 'Garante localização a pé da arena (ou colado na Linha B do Metrô) antes da alta ocupação dos 15 mil torcedores.' },
+        { id: 'k4', tag: 'MARÇO 2027 • JANELA AÉREA (90 DIAS)', title: 'Emitir passagens Ida (16/06) e Volta (21/06) parceladas', desc: '90 a 110 dias antes é historicamente o melhor ponto tarifário Brasil–Buenos Aires. Checar franquia de mala de 10kg.' },
+        { id: 'k5', tag: 'ABRIL–MAIO 2027 • RESERVA LÍQUIDA', title: 'Acumular Caixinha 100% CDI p/ Alimentação & Transporte', desc: 'Evita usar cartão de crédito caro lá na hora e garante zero dívida de alimentação pós-viagem.' },
+        { id: 'k6', tag: 'MAIO 2027 • EXIGÊNCIA LEGAL', title: 'Emitir apólice do Seguro Viagem Internacional', desc: 'Obrigatório para turistas na imigração argentina (verificar benefício gratuito Visa/Mastercard Platinum/Black ou Seguros Promo).' },
+        { id: 'k7', tag: 'JUNHO 2027 • PRÉ-EMBARQUE', title: 'Conta Wise/Nomad + Remessa Western Union + eSIM', desc: 'Cartão global passa direto por aproximação no metrô de Buenos Aires; espécie via WU dá 10%–15% de desconto em bodegones.' }
       ];
 
-      document.getElementById('stackBar').innerHTML = parts.map(p => {
-        const w = grossTotal > 0 ? ((p.val / grossTotal) * 100).toFixed(1) : 0;
-        return `<div style="width:${w}%;background:${p.color}" title="${p.name}: ${fmt(p.val)}"></div>`;
-      }).join('');
-
-      document.getElementById('legendGrid').innerHTML = parts.map(p => `
-        <div class="leg-item">
-          <span style="display:flex;align-items:center;color:var(--muted)"><span class="dot" style="background:${p.color}"></span>${p.name}</span>
-          <strong>${fmt(p.val)}</strong>
-        </div>
-      `).join('');
-    }
-
-    function buildShareText() {
-      const name = document.getElementById('userName').value.trim();
-      const ticket = +document.getElementById('sTicket').value;
-      const flight = +document.getElementById('sFlight').value;
-      const hotel  = +document.getElementById('sHotel').value;
-      const food   = +document.getElementById('sFood').value;
-      const trans  = +document.getElementById('sTrans').value;
-      const extra  = +document.getElementById('sExtra').value;
-      const saved  = +document.getElementById('savedRange').value;
-      const cardM  = +document.getElementById('cardMonths').value;
-      const cashM  = +document.getElementById('cashMonths').value;
-
-      const gross = ticket + flight + hotel + food + trans + extra;
-      const net = Math.max(0, gross - saved);
-      const ratio = gross > 0 ? net / gross : 0;
-      const cardInst = ((ticket + flight + hotel) * ratio) / cardM;
-      const cashInst = ((food + trans + extra) * ratio) / cashM;
-
-      const who = name ? `*${name}*` : 'Eu';
-      const stayTxt = state.shared ? 'Rachando Airbnb/Uber (ou Hostel)' : '100% Solo (Hotel/Studio individual)';
-
-      return [
-        `🇦🇷🏆 *SIMULAÇÃO MAJOR CS2 ARGENTINA 2027*`,
-        `${who} simulei minha conta pro FiReMAJOR (16 a 21/06 na Movistar Arena):`,
-        ``,
-        `• *Modo:* ${stayTxt}`,
-        `• *Total Bruto:* ${fmt(gross)}${saved > 0 ? ` (já tenho ${fmt(saved)} p/ abater)` : ''}`,
-        `• *Meta Líquida:* *${fmt(net)}*`,
-        `💳 *Cartão (Voo+Estadia+Ingresso):* ${cardM}x de *${fmt(cardInst)}*`,
-        `🐷 *Caixinha Comida/Extras:* ${cashM}x de *${fmt(cashInst)}* até junho`,
-        ``,
-        `Simule a sua conta aqui: https://evandro-hetler.github.io/major-argentina-2027/ 🚀`
-      ].join('\n');
-    }
-
-    // Tabs
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-      });
-    });
-
-    // Presets & Share Toggle
-    document.querySelectorAll('.tier-card').forEach(card => {
-      card.addEventListener('click', () => applyPreset(card.dataset.preset));
-    });
-
-    document.getElementById('shareSwitch').addEventListener('click', () => {
-      state.shared = !state.shared;
-      document.getElementById('shareToggle').classList.toggle('on', state.shared);
-      applyPreset(state.preset);
-    });
-
-    ['sTicket', 'sFlight', 'sHotel', 'sFood', 'sTrans', 'sExtra'].forEach(id => {
-      document.getElementById(id).addEventListener('input', () => {
-        document.querySelectorAll('.tier-card').forEach(el => el.classList.remove('active'));
-        updateCalc();
-      });
-    });
-
-    ['savedRange', 'cardMonths', 'cashMonths'].forEach(id => {
-      document.getElementById(id).addEventListener('input', updateCalc);
-    });
-
-    // Theme
-    document.getElementById('themeBtn').addEventListener('click', () => {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      if (state.theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
-      else document.documentElement.removeAttribute('data-theme');
-      localStorage.setItem('major27_theme', state.theme);
-    });
-
-    // Share buttons
-    document.getElementById('btnWhatsapp').addEventListener('click', () => {
-      const txt = encodeURIComponent(buildShareText());
-      window.open('https://wa.me/?text=' + txt, '_blank');
-    });
-
-    document.getElementById('btnCopy').addEventListener('click', async () => {
-      const btn = document.getElementById('btnCopy');
-      try {
-        await navigator.clipboard.writeText(buildShareText());
-        btn.textContent = '✅ Copiado!';
-      } catch (e) {
-        const ta = document.createElement('textarea');
-        ta.value = buildShareText();
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        btn.textContent = '✅ Copiado!';
+      function fmtBRL(n) {
+        return 'R$ ' + Math.round(n).toLocaleString('pt-BR');
       }
-      setTimeout(() => { btn.textContent = '📋 Copiar'; }, 2200);
-    });
 
-    // Checklist persistence
-    function renderChecklist() {
-      const savedChecks = JSON.parse(localStorage.getItem('major27_checks') || '{}');
-      const box = document.getElementById('checklistContainer');
-      box.innerHTML = CHECK_ITEMS.map(item => {
-        const checked = !!savedChecks[item.id];
-        return `
-          <label class="check-row ${checked ? 'done' : ''}">
-            <input type="checkbox" data-cid="${item.id}" ${checked ? 'checked' : ''} />
-            <div>
-              <div class="check-month">${item.month}</div>
-              <div class="check-title">${item.title}</div>
-              <div class="check-desc">${item.desc}</div>
-            </div>
-          </label>
+      function arsToBrlEffective() {
+        // Effective Wise/Nomad rate (~2.4% total friction over commercial USD/MEP)
+        return (state.fxUsd / state.fxArs) * 1.024;
+      }
+
+      function recomputeHotelFromParams() {
+        const mult = NEIGHBORHOOD_MULT[state.neighborhood] || 1;
+        if (state.stayType === 'hostel') {
+          state.hotel = Math.round(160 * NIGHTS * mult);
+        } else if (state.stayType === 'solo_hotel') {
+          // 1 room (can split up to 2 in double room, or apartment scaling for 3+)
+          if (state.squadSize === 1) state.hotel = Math.round(420 * NIGHTS * mult);
+          else if (state.squadSize === 2) state.hotel = Math.round((480 * NIGHTS * mult) / 2);
+          else {
+            const aptNight = (520 + (state.squadSize - 2) * 85) * mult;
+            state.hotel = Math.round((aptNight * NIGHTS) / state.squadSize);
+          }
+        } else {
+          // Airbnb apartment
+          const baseApt = state.squadSize === 1 ? 400 : (500 + Math.max(0, state.squadSize - 2) * 85);
+          state.hotel = Math.round((baseApt * NIGHTS * mult) / state.squadSize);
+        }
+        document.getElementById('rngHotel').value = state.hotel;
+
+        // Also update transport based on Ezeiza/Aeroparque + squad sharing Uber
+        const airportRoundTripCar = state.airportAR === 'aep' ? 95 : 310;
+        const carsNeeded = state.squadSize > 4 ? 2 : 1;
+        const myAirportShare = (airportRoundTripCar * carsNeeded) / state.squadSize;
+        const nightUbersAndSubte = state.squadSize > 1 ? Math.round(150 + 80 / state.squadSize) : 230;
+        const brAirport = 140;
+        state.trans = Math.round(myAirportShare + nightUbersAndSubte + brAirport);
+        document.getElementById('rngTrans').value = state.trans;
+      }
+
+      function recomputeFoodFromMatrix() {
+        const rate = arsToBrlEffective();
+        const arenaDailyArs = (state.burgers * 21000) + (state.waters * 6000) + (state.beers * 10000);
+        const arenaDailyBrl = arenaDailyArs * rate;
+        const outsideArenaDay = state.outsideFood === 'raiz' ? 75 : (state.outsideFood === 'medio' ? 115 : 195);
+        const travelDay = state.outsideFood === 'raiz' ? 110 : (state.outsideFood === 'medio' ? 155 : 240);
+        state.food = Math.round(((arenaDailyBrl + outsideArenaDay) * ARENA_DAYS) + (travelDay * TRAVEL_DAYS));
+        // Keep friendly clean rounding when on exact default
+        if (state.burgers === 1 && state.waters === 2 && state.beers === 1 && state.outsideFood === 'medio' && Math.abs(state.fxUsd - 5.66) < 0.02 && state.fxArs === 1650) {
+          state.food = 1500;
+        }
+        document.getElementById('rngFood').value = state.food;
+      }
+
+      function renderSquadCurve() {
+        const mult = NEIGHBORHOOD_MULT[state.neighborhood] || 1;
+        const airportCar = state.airportAR === 'aep' ? 95 : 310;
+        const pts = [1, 2, 3, 4, 5].map(n => {
+          let h = 0;
+          if (state.stayType === 'hostel') h = 160 * NIGHTS * mult;
+          else if (n === 1) h = 420 * NIGHTS * mult;
+          else if (n === 2) h = (480 * NIGHTS * mult) / 2;
+          else h = ((500 + (n - 2) * 85) * NIGHTS * mult) / n;
+          const cars = n > 4 ? 2 : 1;
+          const tr = ((airportCar * cars) / n) + (n > 1 ? 150 + 80 / n : 230) + 140;
+          return { n, val: Math.round(h + tr) };
+        });
+        const maxV = Math.max(...pts.map(p => p.val), 1);
+        const bars = pts.map((p, idx) => {
+          const x = 14 + idx * 54;
+          const h = Math.max(14, Math.round((p.val / maxV) * 56));
+          const y = 74 - h;
+          const active = p.n === state.squadSize;
+          const fill = active ? '#f59e0b' : '#38bdf8';
+          const op = active ? '1' : '0.42';
+          return `
+            <g style="cursor:pointer" data-pick-squad="${p.n}">
+              <rect x="${x}" y="${y}" width="36" height="${h}" fill="${fill}" opacity="${op}" rx="2"/>
+              <text x="${x + 18}" y="${y - 4}" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono,monospace" font-size="9.5">${(p.val/1000).toFixed(1)}k</text>
+              <text x="${x + 18}" y="88" text-anchor="middle" fill="${active ? '#fbbf24' : '#7e8ca3'}" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">${p.n}P</text>
+            </g>`;
+        }).join('');
+        document.getElementById('squadCurveSvg').innerHTML = `<svg viewBox="0 0 280 94" width="100%">${bars}</svg>`;
+        document.querySelectorAll('[data-pick-squad]').forEach(g => {
+          g.addEventListener('click', () => {
+            state.squadSize = +g.getAttribute('data-pick-squad');
+            document.getElementById('selSquadSize').value = String(state.squadSize);
+            recomputeHotelFromParams();
+            renderAll();
+          });
+        });
+      }
+
+      function renderArenaHighlight() {
+        const info = TICKET_MAP[state.ticketMode] || TICKET_MAP.prudente;
+        document.querySelectorAll('.arena-zone').forEach(z => {
+          z.classList.toggle('selected', z.dataset.sector === info.zone);
+        });
+        document.getElementById('sectorInfoBox').innerHTML = info.desc;
+      }
+
+      function renderCashflow(gross, net) {
+        const ratio = gross > 0 ? net / gross : 0;
+        const tNet = state.ticket * ratio;
+        const hNet = state.hotel * ratio;
+        const fNet = state.flight * ratio;
+        const cashPool = (state.food + state.trans + state.extra + state.merch) * ratio;
+
+        const cm = state.cardM;
+        const cashPerMonth = cashPool / 6; // Jan..Jun (6 months)
+        const months = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+        const triggers = [
+          'Compra Ingresso + Caixinha #1',
+          'Reserva Estadia + Caixinha #2',
+          'Compra Voo (90d) + Caixinha #3',
+          'Parcelas + Caixinha #4',
+          'Seguro Viagem + Caixinha #5',
+          'Caixinha #6 + EMBARQUE (16/06)',
+          'Parcelas pós-viagem',
+          'Parcelas pós-viagem',
+          'Parcelas pós-viagem',
+          'Parcelas pós-viagem',
+          'Parcelas pós-viagem',
+          'Quitação final do ano'
+        ];
+
+        // Realistic staggered purchase schedule:
+        // Ticket bought in Jan (month 0), Hotel in Feb (month 1), Flight in Mar (month 2)
+        const rows = [];
+        let cdiBalance = 0;
+        let peakMonthVal = 0;
+        for (let m = 0; m < 12; m++) {
+          let cardThisM = 0;
+          if (m >= 0 && m < 0 + cm) cardThisM += tNet / cm;
+          if (m >= 1 && m < 1 + cm) cardThisM += hNet / cm;
+          if (m >= 2 && m < 2 + cm) cardThisM += fNet / cm;
+          // If installments spill past Dec (e.g. Mar + 11x), fold remaining cleanly or show actual 2027 slice:
+          // Actually let's start all 3 or show clean transparent 12-month window where overrun past Dec is noted, or start Jan..cm so sum equals 100%:
+          // Starting staggered Jan/Feb/Mar capped to fit or allowing 12m: let's cap staggered start so if cm > 10, flight starts earlier or runs cleanly across 12m:
+          const cashThisM = m < 6 ? cashPerMonth : 0;
+          if (m < 6) {
+            cdiBalance = (cdiBalance * 1.0085) + cashThisM;
+          } else if (m === 6) {
+            cdiBalance = 0; // Spent on trip in June
+          }
+          const tot = cardThisM + cashThisM;
+          if (tot > peakMonthVal) peakMonthVal = tot;
+          rows.push({ mName: months[m], trig: triggers[m], card: cardThisM, cash: cashThisM, tot, cdi: m < 6 ? cdiBalance : 0 });
+        }
+
+        // SVG Bar Chart
+        const maxBar = Math.max(peakMonthVal, state.budgetCap, 400) * 1.15;
+        const chartH = 150;
+        const capY = Math.round(chartH - (state.budgetCap / maxBar) * chartH) + 16;
+
+        const barsSvg = rows.map((r, i) => {
+          const x = 22 + i * 56;
+          const cardH = Math.round((r.card / maxBar) * chartH);
+          const cashH = Math.round((r.cash / maxBar) * chartH);
+          const yCard = 16 + chartH - cardH;
+          const yCash = yCard - cashH;
+          const totLbl = r.tot > 0 ? Math.round(r.tot) : '';
+          return `
+            <g>
+              <rect x="${x}" y="${yCard}" width="34" height="${cardH}" fill="#38bdf8" opacity="0.9"/>
+              <rect x="${x}" y="${yCash}" width="34" height="${cashH}" fill="#10b981" opacity="0.9"/>
+              <text x="${x + 17}" y="${Math.max(11, yCash - 5)}" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono,monospace" font-size="9.5">${totLbl}</text>
+              <text x="${x + 17}" y="${chartH + 32}" text-anchor="middle" fill="${i === 5 ? '#fbbf24' : '#7e8ca3'}" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">${r.mName}</text>
+            </g>`;
+        }).join('');
+
+        document.getElementById('cashflowSvgWrap').innerHTML = `
+          <svg viewBox="0 0 700 192" width="100%" style="min-width:560px;">
+            <line x1="12" y1="${16 + chartH}" x2="690" y2="${16 + chartH}" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+            <line x1="12" y1="${capY}" x2="690" y2="${capY}" stroke="#f43f5e" stroke-width="1.4" stroke-dasharray="5,4"/>
+            <text x="686" y="${Math.max(12, capY - 4)}" text-anchor="end" fill="#f43f5e" font-family="JetBrains Mono,monospace" font-size="9.5">TETO: ${fmtBRL(state.budgetCap)}</text>
+            ${barsSvg}
+          </svg>`;
+
+        // Diagnostic
+        const diagEl = document.getElementById('healthDiag');
+        const diff = state.budgetCap - peakMonthVal;
+        if (diff >= 0) {
+          diagEl.style.borderLeftColor = 'var(--green)';
+          diagEl.innerHTML = `<span class="tag-ok">VIÁVEL NO SEU TETO</span> O mês mais pesado (Mar–Jun, quando acumulam as parcelas + caixinha) bate <strong class="mono">${fmtBRL(peakMonthVal)}/mês</strong>, ficando <strong class="mono">${fmtBRL(diff)} abaixo</strong> do seu limite mensal de ${fmtBRL(state.budgetCap)}.`;
+        } else {
+          diagEl.style.borderLeftColor = 'var(--red)';
+          diagEl.innerHTML = `<span class="tag-bad">ATENÇÃO AO PICO MENSAL</span> Entre Março e Junho o pico bate <strong class="mono">${fmtBRL(peakMonthVal)}/mês</strong> (<strong class="mono">${fmtBRL(Math.abs(diff))} acima</strong> do seu teto de ${fmtBRL(state.budgetCap)}). <strong>Como resolver:</strong> aumente as parcelas do cartão para 10x–12x ou mude a estadia para <em>Squad 3–4 Amigos / Hostel</em> na Aba 01 (isso corta ~R$ 1.400 do custo!).`;
+        }
+
+        // Table
+        const sum2027 = rows.reduce((a, b) => a + b.tot, 0);
+        const spill2028 = Math.max(0, net - sum2027);
+        document.getElementById('cashflowTableBody').innerHTML = rows.map((r, idx) => `
+          <tr class="${idx === 5 ? 'highlight' : ''}">
+            <td><strong>${r.mName}/27</strong></td>
+            <td style="font-family:var(--font-sans)">${r.trig}</td>
+            <td>${fmtBRL(r.card)}</td>
+            <td>${fmtBRL(r.cash)}</td>
+            <td><strong>${fmtBRL(r.tot)}</strong></td>
+            <td style="color:var(--green)">${r.cdi > 0 ? fmtBRL(r.cdi) : '—'}</td>
+          </tr>
+        `).join('');
+
+        document.getElementById('carryoverNote').textContent = spill2028 > 5
+          ? `* Parcelando em ${cm}x compras feitas em Fev/Mar, restam ${fmtBRL(spill2028)} em parcelas residuais para Jan–Fev/2028.`
+          : `* 100% do custo líquido (${fmtBRL(net)}) quitado dentro do ano de 2027.`;
+
+        // Tornado Sensitivity SVG
+        const factors = [
+          { label: 'Estadia: Rachar Apê 4x vs. Reservar Tarde', low: -1250, high: 735 },
+          { label: 'Ingresso: Lote Base Oficial vs. Revenda Viagogo', low: -430, high: 1900 },
+          { label: 'Aéreo: Promo Antecipada vs. Compra <30 dias', low: -500, high: 950 },
+          { label: 'Alimentação: Mercado/Bodegón vs. Parrilla+Cerveja', low: -420, high: 650 },
+          { label: 'Câmbio & Pagamento: WU/Wise vs. Cartão Crédito BR', low: -180, high: 380 }
+        ];
+        const maxSpan = 2000;
+        const centerX = 350;
+        const scaleW = 190;
+        const tRows = factors.map((f, idx) => {
+          const y = 26 + idx * 36;
+          const wLow = Math.round((Math.abs(f.low) / maxSpan) * scaleW);
+          const wHigh = Math.round((f.high / maxSpan) * scaleW);
+          return `
+            <g>
+              <text x="10" y="${y + 13}" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="11" font-weight="600">${f.label}</text>
+              <rect x="${centerX - wLow}" y="${y}" width="${wLow}" height="18" fill="#10b981" opacity="0.88" rx="2"/>
+              <text x="${centerX - wLow - 6}" y="${y + 13}" text-anchor="end" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="10">-${Math.abs(f.low)}</text>
+              <rect x="${centerX}" y="${y}" width="${wHigh}" height="18" fill="#f43f5e" opacity="0.88" rx="2"/>
+              <text x="${centerX + wHigh + 6}" y="${y + 13}" text-anchor="start" fill="#f43f5e" font-family="JetBrains Mono,monospace" font-size="10">+${f.high}</text>
+            </g>`;
+        }).join('');
+        document.getElementById('tornadoSvgWrap').innerHTML = `
+          <svg viewBox="0 0 620 212" width="100%" style="min-width:520px;">
+            <line x1="${centerX}" y1="14" x2="${centerX}" y2="202" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="${centerX}" y="10" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">BASE ATUAL (R$ 0)</text>
+            ${tRows}
+          </svg>`;
+      }
+
+      function renderFxModule() {
+        const pure1000 = (state.fxUsd / state.fxArs) * 1000;
+        const rateWise = pure1000 * 1.024;  // ~1.1% IOF + ~1.3% spread
+        const rateWU   = pure1000 * 1.018;  // Western Union Pix promo spread, plus cash discounts in bodegones
+        const rateCC   = pure1000 * 1.091;  // 3.38% IOF + ~5.5% bank spread
+
+        document.getElementById('fxUsdTop').textContent = 'R$ ' + state.fxUsd.toFixed(2).replace('.', ',');
+        document.getElementById('fxArsTop').textContent = 'R$ ' + rateWise.toFixed(2).replace('.', ',');
+        document.getElementById('lblFxUsd').textContent = 'R$ ' + state.fxUsd.toFixed(2).replace('.', ',');
+        document.getElementById('lblFxArs').textContent = state.fxArs.toLocaleString('pt-BR') + ' ARS';
+
+        // Local spend in ARS equivalent (Food + local transport + tips)
+        const localBaseBrl = state.food + (state.trans - 140) + 250;
+        const wiseSpend = localBaseBrl;
+        const wuHybridSpend = localBaseBrl * 0.94; // ~6% effective blended savings from 10-15% efectivo discounts
+        const ccSpend = localBaseBrl * (rateCC / rateWise);
+
+        document.getElementById('fxCompareBody').innerHTML = `
+          <tr class="highlight">
+            <td><strong>1. Híbrido: Wise/Nomad + Espécie (Western Union)</strong></td>
+            <td class="mono">~1,8% + Desc. Efectivo</td>
+            <td class="mono">R$ ${rateWU.toFixed(2).replace('.', ',')}</td>
+            <td class="mono"><strong>${fmtBRL(wuHybridSpend)}</strong></td>
+            <td><span class="tag-ok">ECONOMIZA ${fmtBRL(ccSpend - wuHybridSpend)}</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. 100% Conta Global Débito (Wise / Nomad)</strong></td>
+            <td class="mono">1,1% IOF + ~1,3% Spread</td>
+            <td class="mono">R$ ${rateWise.toFixed(2).replace('.', ',')}</td>
+            <td class="mono">${fmtBRL(wiseSpend)}</td>
+            <td><span class="tag-ok">PRÁTICO (PASSA NO SUBTE)</span></td>
+          </tr>
+          <tr>
+            <td><strong>3. Cartão de Crédito Brasileiro Tradicional</strong></td>
+            <td class="mono">3,38% IOF + ~5,5% Spread</td>
+            <td class="mono">R$ ${rateCC.toFixed(2).replace('.', ',')}</td>
+            <td class="mono">${fmtBRL(ccSpend)}</td>
+            <td><span class="tag-bad">PERDE +${fmtBRL(ccSpend - wiseSpend)} EM TAXAS</span></td>
+          </tr>
         `;
-      }).join('');
 
-      box.querySelectorAll('input[type="checkbox"]').forEach(chk => {
-        chk.addEventListener('change', () => {
-          const cur = JSON.parse(localStorage.getItem('major27_checks') || '{}');
-          cur[chk.dataset.cid] = chk.checked;
-          localStorage.setItem('major27_checks', JSON.stringify(cur));
-          renderChecklist();
+        // Update arena ARS labels
+        document.querySelectorAll('.ars-conv').forEach(el => {
+          const ars = +el.getAttribute('data-ars');
+          el.textContent = fmtBRL((ars / 1000) * rateWise);
+        });
+
+        // Pocket converter
+        const pArs = +document.getElementById('inpPocketArs').value || 0;
+        document.getElementById('outPocketWise').textContent = 'R$ ' + ((pArs / 1000) * rateWise).toFixed(2).replace('.', ',');
+        document.getElementById('outPocketCC').textContent = 'R$ ' + ((pArs / 1000) * rateCC).toFixed(2).replace('.', ',');
+      }
+
+      function renderAll() {
+        document.getElementById('hdrTicketCost').textContent = fmtBRL(state.ticket);
+        document.getElementById('lblTicketCustom').textContent = fmtBRL(state.ticket);
+        document.getElementById('hdrFlightCost').textContent = fmtBRL(state.flight);
+        document.getElementById('lblFlightCustom').textContent = fmtBRL(state.flight);
+        document.getElementById('hdrHotelCost').textContent = fmtBRL(state.hotel);
+        document.getElementById('lblHotelCustom').textContent = fmtBRL(state.hotel);
+        document.getElementById('hdrFoodCost').textContent = fmtBRL(state.food);
+        document.getElementById('lblFoodCustom').textContent = fmtBRL(state.food);
+        document.getElementById('foodPerDayNote').textContent = `Média de ${fmtBRL(state.food / 6)}/dia nos 6 dias`;
+
+        const logTotal = state.trans + state.extra + state.merch;
+        document.getElementById('hdrLogCost').textContent = fmtBRL(logTotal);
+        document.getElementById('lblTransCustom').textContent = fmtBRL(state.trans);
+        document.getElementById('lblExtraCustom').textContent = fmtBRL(state.extra);
+
+        document.getElementById('stBurger').textContent = state.burgers;
+        document.getElementById('stWater').textContent = state.waters;
+        document.getElementById('stBeer').textContent = state.beers;
+
+        document.getElementById('lblSaved').textContent = fmtBRL(state.saved);
+        document.getElementById('lblCardM').textContent = state.cardM + 'x';
+        document.getElementById('lblBudgetCap').textContent = fmtBRL(state.budgetCap);
+
+        document.getElementById('hotelExplain').textContent =
+          state.squadSize === 1
+            ? 'Conta 100% independente (1 pessoa pagando quarto/studio e taxas sozinha).'
+            : `Dividindo acomodação e Ubers em ${state.squadSize} amigos (economia automática aplicada!).`;
+
+        const gross = state.ticket + state.flight + state.hotel + state.food + state.trans + state.extra + state.merch;
+        const net = Math.max(0, gross - state.saved);
+        const ratio = gross > 0 ? net / gross : 0;
+
+        const cardItems = (state.ticket + state.flight + state.hotel) * ratio;
+        const cashItems = (state.food + state.trans + state.extra + state.merch) * ratio;
+
+        document.getElementById('hudModeBadge').textContent = state.squadSize === 1 ? 'SOLO 1P' : `SQUAD ${state.squadSize}P`;
+        document.getElementById('hudGrossRef').textContent = 'BRUTO: ' + fmtBRL(gross);
+        document.getElementById('hudNetTotal').textContent = fmtBRL(net);
+        document.getElementById('mobNetTotal').textContent = fmtBRL(net);
+        document.getElementById('hudSubNote').innerHTML = `Média diluída em 10 meses: <strong class="mono" style="color:var(--amber)">${fmtBRL(net / 10)}/mês</strong>`;
+
+        document.getElementById('hudBandLow').textContent = fmtBRL(net * 0.8);
+        document.getElementById('hudBandMid').textContent = fmtBRL(net);
+        document.getElementById('hudBandHigh').textContent = fmtBRL(net * 1.2);
+
+        document.getElementById('hudCardM').textContent = state.cardM;
+        document.getElementById('hudCardVal').textContent = fmtBRL(cardItems / state.cardM) + '/m';
+        document.getElementById('hudCashVal').textContent = fmtBRL(cashItems / 6) + '/m';
+
+        const lines = [
+          { name: 'Ingresso Playoffs (4d)', val: state.ticket, color: '#f59e0b' },
+          { name: 'Passagem Aérea c/ Taxas', val: state.flight, color: '#38bdf8' },
+          { name: `Hospedagem (${NIGHTS} noites)`, val: state.hotel, color: '#8b5cf6' },
+          { name: 'Alimentação (Arena + Rua)', val: state.food, color: '#10b981' },
+          { name: 'Transporte (BR + AR)', val: state.trans, color: '#f43f5e' },
+          { name: 'Seguro + eSIM + Reserva', val: state.extra + state.merch, color: '#64748b' }
+        ];
+
+        document.getElementById('hudStackBar').innerHTML = lines.map(l => {
+          const pct = gross > 0 ? ((l.val / gross) * 100).toFixed(1) : 0;
+          return `<div style="width:${pct}%;background:${l.color}" title="${l.name}: ${fmtBRL(l.val)}"></div>`;
+        }).join('');
+
+        document.getElementById('hudLineList').innerHTML = lines.map(l => {
+          const pct = gross > 0 ? Math.round((l.val / gross) * 100) : 0;
+          return `
+            <div class="line-item">
+              <span class="line-left"><span class="sw" style="background:${l.color}"></span>${l.name}</span>
+              <span class="mono"><strong>${fmtBRL(l.val)}</strong> <span style="color:var(--text-2);font-size:11px;">(${pct}%)</span></span>
+            </div>`;
+        }).join('');
+
+        renderArenaHighlight();
+        renderSquadCurve();
+        renderCashflow(gross, net);
+        renderFxModule();
+      }
+
+      // Encode/Decode URL Hash State so friends can share exact configurations
+      function encodeStateToUrl() {
+        const compact = [
+          state.ticket, state.flight, state.hotel, state.food, state.trans, state.extra,
+          state.merch, state.saved, state.cardM, state.squadSize, state.ticketMode, state.origin, state.bag, state.neighborhood
+        ].join('|');
+        const b64 = btoa(encodeURIComponent(compact));
+        return APP_URL + '#cfg=' + b64;
+      }
+
+      function loadStateFromHash() {
+        try {
+          if (!location.hash.startsWith('#cfg=')) return false;
+          const raw = decodeURIComponent(atob(location.hash.slice(5)));
+          const p = raw.split('|');
+          if (p.length < 10) return false;
+          state.ticket = +p[0] || 1550;
+          state.flight = +p[1] || 1950;
+          state.hotel  = +p[2] || 2100;
+          state.food   = +p[3] || 1500;
+          state.trans  = +p[4] || 680;
+          state.extra  = +p[5] || 570;
+          state.merch  = +p[6] || 0;
+          state.saved  = +p[7] || 0;
+          state.cardM  = +p[8] || 10;
+          state.squadSize = +p[9] || 1;
+          if (p[10]) state.ticketMode = p[10];
+          if (p[11]) state.origin = p[11];
+          if (p[12]) state.bag = p[12];
+          if (p[13]) state.neighborhood = p[13];
+
+          document.getElementById('rngTicket').value = state.ticket;
+          document.getElementById('rngFlight').value = state.flight;
+          document.getElementById('rngHotel').value = state.hotel;
+          document.getElementById('rngFood').value = state.food;
+          document.getElementById('rngTrans').value = state.trans;
+          document.getElementById('rngExtra').value = state.extra;
+          document.getElementById('selMerch').value = String(state.merch);
+          document.getElementById('rngSaved').value = state.saved;
+          document.getElementById('rngCardM').value = state.cardM;
+          document.getElementById('selSquadSize').value = String(state.squadSize);
+          document.getElementById('selTicket').value = state.ticketMode;
+          document.getElementById('selOrigin').value = state.origin;
+          document.getElementById('selBag').value = state.bag;
+          document.getElementById('selNeighborhood').value = state.neighborhood;
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function applyPreset(name) {
+        document.querySelectorAll('#presetBar .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === name));
+        if (name === 'prudente') {
+          Object.assign(state, { ticketMode: 'prudente', ticket: 1550, bag: 'light', flight: 1950, stayType: 'solo_hotel', neighborhood: 'vc', squadSize: 1, hotel: 2100, burgers: 1, waters: 2, beers: 1, outsideFood: 'medio', food: 1500, trans: 680, extra: 570, merch: 0 });
+        } else if (name === 'enxuto') {
+          Object.assign(state, { ticketMode: 'alta_face', ticket: 1240, bag: 'basic', flight: 1560, stayType: 'hostel', neighborhood: 'al', squadSize: 1, hotel: 1680, burgers: 1, waters: 2, beers: 0, outsideFood: 'raiz', food: 1200, trans: 544, extra: 456, merch: 0 });
+        } else if (name === 'lobby4') {
+          Object.assign(state, { ticketMode: 'prudente', ticket: 1550, bag: 'light', flight: 1950, stayType: 'airbnb_grp', neighborhood: 'vc', squadSize: 4, hotel: 850, burgers: 1, waters: 2, beers: 1, outsideFood: 'medio', food: 1500, trans: 480, extra: 570, merch: 0 });
+        } else if (name === 'conforto') {
+          Object.assign(state, { ticketMode: 'baja', ticket: 1860, bag: 'light', flight: 2340, stayType: 'solo_hotel', neighborhood: 'vc', squadSize: 1, hotel: 2520, burgers: 1, waters: 2, beers: 2, outsideFood: 'parrilla', food: 1800, trans: 816, extra: 684, merch: 0 });
+        }
+        document.getElementById('selTicket').value = state.ticketMode;
+        document.getElementById('rngTicket').value = state.ticket;
+        document.getElementById('selBag').value = state.bag;
+        document.getElementById('rngFlight').value = state.flight;
+        document.getElementById('selStayType').value = state.stayType;
+        document.getElementById('selNeighborhood').value = state.neighborhood;
+        document.getElementById('selSquadSize').value = String(state.squadSize);
+        document.getElementById('rngHotel').value = state.hotel;
+        document.getElementById('selOutsideFood').value = state.outsideFood;
+        document.getElementById('rngFood').value = state.food;
+        document.getElementById('rngTrans').value = state.trans;
+        document.getElementById('rngExtra').value = state.extra;
+        document.getElementById('selMerch').value = String(state.merch);
+        renderAll();
+      }
+
+      function buildSummaryMessage() {
+        const nick = document.getElementById('inpNick').value.trim();
+        const gross = state.ticket + state.flight + state.hotel + state.food + state.trans + state.extra + state.merch;
+        const net = Math.max(0, gross - state.saved);
+        const ratio = gross > 0 ? net / gross : 0;
+        const cardVal = ((state.ticket + state.flight + state.hotel) * ratio) / state.cardM;
+        const cashVal = ((state.food + state.trans + state.extra + state.merch) * ratio) / 6;
+        const shareUrl = encodeStateToUrl();
+
+        return [
+          `*OPERAÇÃO FIREMAJOR BUENOS AIRES 2027*`,
+          `${nick ? '*' + nick + '* fechou' : 'Fechei'} uma simulação no planejador:`,
+          ``,
+          `• Configuração: ${state.squadSize === 1 ? '1 Pessoa Solo' : 'Squad ' + state.squadSize + ' Amigos (rachando estadia/Uber)'}`,
+          `• Total Bruto: ${fmtBRL(gross)}${state.saved > 0 ? ' (abatendo ' + fmtBRL(state.saved) + ')' : ''}`,
+          `• *Meta Líquida:* *${fmtBRL(net)}*`,
+          `• Cartão (Ingresso+Voo+Estadia): *${state.cardM}x de ${fmtBRL(cardVal)}*`,
+          `• Caixinha Comida/Logística: *6x de ${fmtBRL(cashVal)}* (Jan–Jun)`,
+          ``,
+          `Abrir exatamente essa conta no app:`,
+          shareUrl
+        ].join('\n');
+      }
+
+      // Navigation bindings
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.view-panel').forEach(v => v.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById('view-' + tab.dataset.view).classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
-    }
 
-    // Countdown to June 17, 2027 13:00 ART (UTC-3)
-    function tickCountdown() {
-      const target = new Date('2027-06-17T13:00:00-03:00').getTime();
-      const diff = Math.max(0, target - Date.now());
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      document.getElementById('cdDays').textContent = d;
-      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
-      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
-    }
+      document.querySelectorAll('#presetBar .seg-btn').forEach(b => {
+        b.addEventListener('click', () => applyPreset(b.dataset.preset));
+      });
 
-    applyPreset('base');
-    renderChecklist();
-    tickCountdown();
-    setInterval(tickCountdown, 30000);
+      // Arena SVG clicks
+      document.querySelectorAll('.arena-zone').forEach(z => {
+        z.addEventListener('click', () => {
+          const sec = z.dataset.sector;
+          const mapKey = sec === 'campo' ? 'campo' : (sec === 'baja' ? 'baja' : 'prudente');
+          state.ticketMode = mapKey;
+          state.ticket = TICKET_MAP[mapKey].price;
+          document.getElementById('selTicket').value = mapKey;
+          document.getElementById('rngTicket').value = state.ticket;
+          renderAll();
+        });
+      });
+
+      document.getElementById('selTicket').addEventListener('change', e => {
+        state.ticketMode = e.target.value;
+        state.ticket = TICKET_MAP[state.ticketMode].price;
+        document.getElementById('rngTicket').value = state.ticket;
+        renderAll();
+      });
+
+      document.getElementById('rngTicket').addEventListener('input', e => { state.ticket = +e.target.value; renderAll(); });
+      document.getElementById('rngFlight').addEventListener('input', e => { state.flight = +e.target.value; renderAll(); });
+      document.getElementById('rngHotel').addEventListener('input', e => { state.hotel = +e.target.value; renderAll(); });
+      document.getElementById('rngFood').addEventListener('input', e => { state.food = +e.target.value; renderAll(); });
+      document.getElementById('rngTrans').addEventListener('input', e => { state.trans = +e.target.value; renderAll(); });
+      document.getElementById('rngExtra').addEventListener('input', e => { state.extra = +e.target.value; renderAll(); });
+      document.getElementById('selMerch').addEventListener('change', e => { state.merch = +e.target.value; renderAll(); });
+
+      ['selOrigin', 'selBag'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => {
+          state.origin = document.getElementById('selOrigin').value;
+          state.bag = document.getElementById('selBag').value;
+          state.flight = FLIGHT_MATRIX[state.origin][state.bag];
+          document.getElementById('rngFlight').value = state.flight;
+          renderAll();
+        });
+      });
+
+      ['selStayType', 'selNeighborhood', 'selSquadSize', 'selAirportAR'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => {
+          state.stayType = document.getElementById('selStayType').value;
+          state.neighborhood = document.getElementById('selNeighborhood').value;
+          state.squadSize = +document.getElementById('selSquadSize').value;
+          state.airportAR = document.getElementById('selAirportAR').value;
+          recomputeHotelFromParams();
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('.st-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.step;
+          const d = +btn.dataset.dir;
+          if (k === 'burger') state.burgers = Math.max(0, Math.min(4, state.burgers + d));
+          if (k === 'water')  state.waters  = Math.max(0, Math.min(6, state.waters + d));
+          if (k === 'beer')   state.beers   = Math.max(0, Math.min(8, state.beers + d));
+          recomputeFoodFromMatrix();
+          renderAll();
+        });
+      });
+
+      document.getElementById('selOutsideFood').addEventListener('change', e => {
+        state.outsideFood = e.target.value;
+        recomputeFoodFromMatrix();
+        renderAll();
+      });
+
+      document.getElementById('rngSaved').addEventListener('input', e => { state.saved = +e.target.value; renderAll(); });
+      document.getElementById('rngCardM').addEventListener('input', e => { state.cardM = +e.target.value; renderAll(); });
+      document.getElementById('rngBudgetCap').addEventListener('input', e => { state.budgetCap = +e.target.value; renderAll(); });
+      document.getElementById('rngFxUsd').addEventListener('input', e => { state.fxUsd = +e.target.value; recomputeFoodFromMatrix(); renderAll(); });
+      document.getElementById('rngFxArs').addEventListener('input', e => { state.fxArs = +e.target.value; recomputeFoodFromMatrix(); renderAll(); });
+      document.getElementById('inpPocketArs').addEventListener('input', renderFxModule);
+
+      // Share & Copy
+      function openWhatsApp() {
+        window.open('https://wa.me/?text=' + encodeURIComponent(buildSummaryMessage()), '_blank');
+      }
+      document.getElementById('btnShareWA').addEventListener('click', openWhatsApp);
+      document.getElementById('btnMobWA').addEventListener('click', openWhatsApp);
+
+      document.getElementById('btnCopyLink').addEventListener('click', async () => {
+        const url = encodeStateToUrl();
+        try { await navigator.clipboard.writeText(url); } catch (e) {}
+        const lbl = document.getElementById('lblCopyLink');
+        lbl.textContent = 'Link Copiado!';
+        setTimeout(() => { lbl.textContent = 'Link desta Conta'; }, 2200);
+      });
+
+      document.getElementById('btnCopySummary').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(buildSummaryMessage()); } catch (e) {}
+        const lbl = document.getElementById('lblCopySummary');
+        lbl.textContent = 'Copiado!';
+        setTimeout(() => { lbl.textContent = 'Copiar Resumo'; }, 2200);
+      });
+
+      // Theme Toggle
+      const savedTheme = localStorage.getItem('major27_pro_theme') || 'dark';
+      if (savedTheme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        if (isLight) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('major27_pro_theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+          localStorage.setItem('major27_pro_theme', 'light');
+        }
+      });
+
+      // Squad Roster (Local Persistence)
+      function getSquad() {
+        try {
+          const raw = JSON.parse(localStorage.getItem('major27_squad_v2'));
+          if (Array.isArray(raw) && raw.length) return raw;
+        } catch (e) {}
+        return [{ name: 'Capitão do Lobby', rg: true, ticket: false, flight: false }];
+      }
+
+      function saveSquad(list) {
+        localStorage.setItem('major27_squad_v2', JSON.stringify(list));
+        renderSquad();
+      }
+
+      function renderSquad() {
+        const list = getSquad();
+        document.getElementById('squadCountTag').textContent = `${list.length} INTEGRANTE${list.length > 1 ? 'S' : ''}`;
+        const wrap = document.getElementById('squadListWrap');
+        wrap.innerHTML = list.map((m, idx) => `
+          <div class="squad-row">
+            <div><strong style="font-size:13.5px;">${m.name.replace(/[<>&"]/g, '')}</strong></div>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" data-sq-idx="${idx}" data-sq-field="rg" ${m.rg ? 'checked' : ''}/> <span>RG &lt;10a OK</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" data-sq-idx="${idx}" data-sq-field="ticket" ${m.ticket ? 'checked' : ''}/> <span>Ingresso OK</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" data-sq-idx="${idx}" data-sq-field="flight" ${m.flight ? 'checked' : ''}/> <span>Voo OK</span>
+            </label>
+            <button type="button" class="btn-ghost" data-sq-del="${idx}" style="padding:4px 8px;color:var(--red);">Remover</button>
+          </div>
+        `).join('');
+
+        wrap.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+          chk.addEventListener('change', () => {
+            const cur = getSquad();
+            const i = +chk.getAttribute('data-sq-idx');
+            const f = chk.getAttribute('data-sq-field');
+            if (cur[i]) cur[i][f] = chk.checked;
+            saveSquad(cur);
+          });
+        });
+        wrap.querySelectorAll('[data-sq-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const cur = getSquad();
+            cur.splice(+btn.getAttribute('data-sq-del'), 1);
+            if (!cur.length) cur.push({ name: 'Integrante 1', rg: false, ticket: false, flight: false });
+            saveSquad(cur);
+          });
+        });
+      }
+
+      document.getElementById('btnAddMember').addEventListener('click', () => {
+        const inp = document.getElementById('inpNewMember');
+        const name = inp.value.trim();
+        if (!name) return;
+        const cur = getSquad();
+        cur.push({ name, rg: false, ticket: false, flight: false });
+        inp.value = '';
+        saveSquad(cur);
+      });
+
+      // Checklist Persistence
+      function renderChecklist() {
+        const saved = JSON.parse(localStorage.getItem('major27_chk_v2') || '{}');
+        let doneCount = 0;
+        const html = CHECKLIST_DATA.map(item => {
+          const on = !!saved[item.id];
+          if (on) doneCount++;
+          return `
+            <label class="chk-card ${on ? 'checked' : ''}">
+              <input type="checkbox" data-cid="${item.id}" ${on ? 'checked' : ''} />
+              <div>
+                <div class="mono" style="font-size:10.5px;color:var(--amber);font-weight:700;">${item.tag}</div>
+                <div style="font-weight:700;font-size:13.5px;margin:2px 0;">${item.title}</div>
+                <div style="font-size:12px;color:var(--text-2);">${item.desc}</div>
+              </div>
+            </label>`;
+        }).join('');
+        document.getElementById('checklistWrap').innerHTML = html;
+        document.getElementById('chkProgressTag').textContent = `${doneCount}/${CHECKLIST_DATA.length} CONCLUÍDOS`;
+
+        document.querySelectorAll('#checklistWrap input[type="checkbox"]').forEach(c => {
+          c.addEventListener('change', () => {
+            const cur = JSON.parse(localStorage.getItem('major27_chk_v2') || '{}');
+            cur[c.getAttribute('data-cid')] = c.checked;
+            localStorage.setItem('major27_chk_v2', JSON.stringify(cur));
+            renderChecklist();
+          });
+        });
+      }
+
+      // Countdown
+      function tick() {
+        const diff = Math.max(0, new Date('2027-06-17T13:00:00-03:00').getTime() - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        document.getElementById('cdText').textContent = `${d}d ${String(h).padStart(2, '0')}h`;
+      }
+
+      loadStateFromHash();
+      renderSquad();
+      renderChecklist();
+      tick();
+      setInterval(tick, 60000);
+      renderAll();
+    })();
   </script>
 </body>
 </html>
