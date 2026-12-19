@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Operação Major Argentina 2027 🇦🇷🏆 | Simulador da Galera</title>
+  <meta name="description" content="Simulador financeiro realista, raio-x de custos e planejamento completo para o FiReMAJOR Buenos Aires 2027 (17 a 20 de junho na Movistar Arena)." />
+  <meta property="og:title" content="🇦🇷 Operação Major CS2 Argentina 2027 — Cabe no Bolso?" />
+  <meta property="og:description" content="Faça sua simulação individual (6 dias / 5 noites), veja quanto fica por mês e mande seu resultado no grupo!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://evandro-hetler.github.io/major-argentina-2027/" />
+  <meta property="og:image" content="https://evandro-hetler.github.io/major-argentina-2027/og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="theme-color" content="#0b1120" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-elev: #131c31;
+      --card: #17223b;
+      --card-2: #1e2c4a;
+      --border: #2a3b60;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-fg: #0b1120;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --red: #fb7185;
+      --whatsapp: #25d366;
+      --radius: 14px;
+    }
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-elev: #ffffff;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #d97706;
+      --accent-fg: #ffffff;
+      --blue: #0284c7;
+      --green: #16a34a;
+      --red: #e11d48;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+
+    /* Hero Header */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.18), transparent 55%),
+                  radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), transparent 50%),
+                  var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0 18px;
+    }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16); color: var(--accent); border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .theme-btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    h1 { font-size: 22px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+    .subtitle { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      font-size: 12px; background: var(--card); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 8px; color: var(--text); font-weight: 500;
+    }
+    .countdown {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px;
+      text-align: center;
+    }
+    .cd-num { font-size: 18px; font-weight: 800; color: var(--blue); font-variant-numeric: tabular-nums; }
+    .cd-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+
+    /* Navigation Tabs */
+    .tabs-wrap {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg-elev); border-bottom: 1px solid var(--border);
+    }
+    .tabs {
+      display: flex; overflow-x: auto; gap: 4px; padding: 8px 16px;
+      max-width: 780px; margin: 0 auto; scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1 0 auto; white-space: nowrap;
+      padding: 9px 14px; border-radius: 10px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--accent); color: var(--accent-fg);
+    }
+
+    /* Sections & Cards */
+    .panel { display: none; padding-top: 18px; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+    }
+    .card-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 7px; }
+    .card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+
+    /* Preset Tier Buttons */
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .tier-card {
+      background: var(--card-2); border: 2px solid var(--border); border-radius: 12px;
+      padding: 10px 8px; text-align: center; cursor: pointer; transition: 0.15s;
+    }
+    .tier-card.active { border-color: var(--accent); background: rgba(245, 158, 11, 0.12); }
+    .tier-tag { font-size: 11px; font-weight: 700; color: var(--muted); display: block; }
+    .tier-val { font-size: 15px; font-weight: 800; margin-top: 2px; display: block; font-variant-numeric: tabular-nums; }
+
+    /* Toggle Switch Card */
+    .switch-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 12px 14px; border-radius: 12px; margin-bottom: 14px; cursor: pointer;
+    }
+    .switch-info strong { font-size: 13.5px; display: block; color: var(--text); }
+    .switch-info span { font-size: 12px; color: var(--muted); }
+    .toggle {
+      width: 46px; height: 26px; border-radius: 999px; background: var(--border);
+      position: relative; flex-shrink: 0; transition: 0.2s;
+    }
+    .toggle::after {
+      content: ""; position: absolute; top: 3px; left: 3px;
+      width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: 0.2s;
+    }
+    .toggle.on { background: var(--green); }
+    .toggle.on::after { transform: translateX(20px); }
+
+    /* KPI Result Grid */
+    .kpi-main {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(56, 189, 248, 0.12));
+      border: 1px solid var(--accent); border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    }
+    .kpi-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+    .kpi-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-big { font-size: 28px; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
+    .kpi-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .kpi-mini { background: var(--bg-elev); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); }
+    .kpi-mini-lbl { font-size: 11.5px; color: var(--muted); }
+    .kpi-mini-val { font-size: 16px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    /* Sliders & Inputs */
+    .field { margin-bottom: 13px; }
+    .field-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+    .field-name { font-weight: 600; }
+    .field-val { font-weight: 800; color: var(--blue); font-variant-numeric: tabular-nums; }
+    input[type="range"] {
+      width: 100%; accent-color: var(--accent); height: 6px; cursor: pointer;
+    }
+    .text-input {
+      width: 100%; background: var(--bg-elev); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 600;
+    }
+
+    /* Stacked Breakdown Bar */
+    .stack-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; margin: 10px 0 12px; background: var(--bg-elev); }
+    .legend-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 560px) { .legend-grid { grid-template-columns: repeat(3, 1fr); } }
+    .leg-item {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 9px;
+      padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12px;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; flex-shrink: 0; }
+
+    /* Info Lists & Tables */
+    .audit-item {
+      padding: 12px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .audit-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .audit-title { font-weight: 700; font-size: 13.5px; }
+    .audit-price { font-weight: 800; font-size: 13px; color: var(--accent); white-space: nowrap; }
+    .audit-desc { font-size: 12.5px; color: var(--muted); }
+
+    .alert-box {
+      padding: 12px 14px; border-radius: 11px; font-size: 12.5px; margin-bottom: 14px;
+      background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.4); color: var(--text);
+    }
+
+    /* Checklist */
+    .check-row {
+      display: flex; align-items: flex-start; gap: 12px; padding: 12px;
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 11px;
+      margin-bottom: 9px; cursor: pointer;
+    }
+    .check-row.done { opacity: 0.65; border-color: var(--green); }
+    .check-row input { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--green); flex-shrink: 0; }
+    .check-month { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--accent); }
+    .check-title { font-size: 13.5px; font-weight: 700; margin: 1px 0 3px; }
+    .check-desc { font-size: 12px; color: var(--muted); }
+
+    /* Sticky Bottom Action Bar */
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: var(--bg-elev); border-top: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .bottom-inner {
+      max-width: 780px; margin: 0 auto; display: flex; gap: 8px; align-items: center;
+    }
+    .btn-wa {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--whatsapp); color: #052e16; font-weight: 800; font-size: 13.5px;
+      padding: 12px 14px; border-radius: 11px; border: none; cursor: pointer; text-decoration: none;
+    }
+    .btn-copy {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      font-weight: 700; font-size: 13px; padding: 12px 14px; border-radius: 11px; cursor: pointer;
+    }
+    details summary {
+      cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--blue);
+      padding: 6px 0; list-style: none; display: flex; align-items: center; justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <span class="badge">🇦🇷 FiReMAJOR Buenos Aires 2027</span>
+        <button class="theme-btn" id="themeBtn" type="button">☀️ / 🌙 Tema</button>
+      </div>
+      <h1>Operação Major de CS2 na Argentina 🏆</h1>
+      <p class="subtitle">Planejamento realista e individual (1 pessoa) pros Playoffs na Movistar Arena — veja se cabe no seu bolso sem surpresas.</p>
+      <div class="pills">
+        <span class="pill">🗓️ Viagem: 16 a 21/Jun/2027 (5 noites)</span>
+        <span class="pill">🏟️ Jogos: 17 a 20/Jun (Movistar Arena)</span>
+        <span class="pill">🪪 Entra só com RG (&lt; 10 anos!)</span>
+        <a class="pill" href="./Planejamento_Major_CS2_Argentina_2027.xlsx" download style="text-decoration:none;border-color:var(--accent);color:var(--accent);font-weight:700;">📊 Baixar Planilha (.xlsx)</a>
+      </div>
+      <div class="countdown" id="countdown">
+        <div><div class="cd-num" id="cdDays">--</div><div class="cd-lbl">Dias</div></div>
+        <div><div class="cd-num" id="cdHours">--</div><div class="cd-lbl">Horas</div></div>
+        <div><div class="cd-num" id="cdMins">--</div><div class="cd-lbl">Min</div></div>
+        <div><div class="cd-num">15.000</div><div class="cd-lbl">Na Arena</div></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="sim">💰 Minha Conta</button>
+      <button class="tab-btn" data-tab="raiox">🍔 Preços Reais</button>
+      <button class="tab-btn" data-tab="mapa">🗺️ Arena &amp; Bairros</button>
+      <button class="tab-btn" data-tab="plano">✅ Plano Jan–Jun</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: SIMULADOR -->
+    <section class="panel active" id="tab-sim">
+      <div class="card">
+        <div class="card-title">1. Escolha seu Cenário (1 Pessoa Sozinha)</div>
+        <div class="card-sub">Conta pé no chão com variação de -20% a +20%. Nada depende dos outros fecharem, mas se racharmos apê depois, cai bastante!</div>
+
+        <div class="tier-grid">
+          <div class="tier-card" data-preset="low">
+            <span class="tier-tag">🟢 Enxuto (-20%)</span>
+            <span class="tier-val" id="presetLowLbl">R$ 6.680</span>
+          </div>
+          <div class="tier-card active" data-preset="base">
+            <span class="tier-tag">🔵 Base Realista</span>
+            <span class="tier-val" id="presetBaseLbl">R$ 8.350</span>
+          </div>
+          <div class="tier-card" data-preset="high">
+            <span class="tier-tag">🟡 Margem (+20%)</span>
+            <span class="tier-val" id="presetHighLbl">R$ 10.020</span>
+          </div>
+        </div>
+
+        <div class="switch-box" id="shareSwitch">
+          <div class="switch-info">
+            <strong>🏠 Topa rachar Airbnb c/ 3–4 amigos (ou Hostel)?</strong>
+            <span>Corta ~R$ 1.400 do quarto individual + Uber Ezeiza solo!</span>
+          </div>
+          <div class="toggle" id="shareToggle"></div>
+        </div>
+
+        <div class="kpi-main">
+          <div class="kpi-top">
+            <div>
+              <div class="kpi-label">Minha Meta Líquida Total</div>
+              <div class="kpi-big" id="netTotal">R$ 8.350</div>
+            </div>
+            <div style="text-align:right">
+              <div class="kpi-label">Média Diluída (10 meses)</div>
+              <div style="font-size:18px;font-weight:800;color:var(--accent)" id="avg10x">R$ 835/mês</div>
+            </div>
+          </div>
+
+          <div class="kpi-split">
+            <div class="kpi-mini">
+              <div class="kpi-mini-lbl">💳 No Cartão (<span id="cardMonthsOut">10</span>x)</div>
+              <div class="kpi-mini-val" id="cardInstallment" style="color:var(--blue)">R$ 560/mês</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">Voo + Estadia + Ingresso</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="kpi-mini-lbl">🐷 Caixinha até Jun (<span id="cashMonthsOut">6</span>x)</div>
+              <div class="kpi-mini-val" id="cashInstallment" style="color:var(--green)">R$ 458/mês</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">Comida + Ubers + Extras</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Breakdown -->
+        <div class="stack-bar" id="stackBar"></div>
+        <div class="legend-grid" id="legendGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Ajuste para a Sua Vida Financeira</div>
+        <div class="card-sub">Personalize seu nome (pra mandar no grupo), quanto já tem guardado e em quantas vezes quer parcelar.</div>
+
+        <div class="field">
+          <div class="field-head"><span class="field-name">Seu Nome / Nick (opcional)</span></div>
+          <input type="text" id="userName" class="text-input" placeholder="Ex: Evandro" maxlength="30" />
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="field-name">Já tenho guardado / 13º / Milhas</span>
+            <span class="field-val" id="savedOut">R$ 0</span>
+          </div>
+          <input type="range" id="savedRange" min="0" max="5000" step="100" value="0" />
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="field-name">Parcelas no Cartão (Voo + Estadia + Ingresso)</span>
+            <span class="field-val" id="cardMonthsLbl">10x</span>
+          </div>
+          <input type="range" id="cardMonths" min="1" max="12" step="1" value="10" />
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="field-name">Meses juntando a Caixinha da Comida (até Junho)</span>
+            <span class="field-val" id="cashMonthsLbl">6 meses</span>
+          </div>
+          <input type="range" id="cashMonths" min="3" max="6" step="1" value="6" />
+        </div>
+
+        <details style="margin-top:8px;border-top:1px solid var(--border);padding-top:8px;">
+          <summary>⚙️ Ajustar valores item por item manualmente <span>▼</span></summary>
+          <div style="padding-top:12px;">
+            <div class="field">
+              <div class="field-head"><span class="field-name">🎟️ Ingresso 4 Dias (c/ taxas)</span><span class="field-val" id="vTicket">R$ 1.550</span></div>
+              <input type="range" id="sTicket" min="1050" max="3500" step="50" value="1550" />
+            </div>
+            <div class="field">
+              <div class="field-head"><span class="field-name">✈️ Passagem Ida/Volta (c/ mala)</span><span class="field-val" id="vFlight">R$ 1.950</span></div>
+              <input type="range" id="sFlight" min="1200" max="3200" step="50" value="1950" />
+            </div>
+            <div class="field">
+              <div class="field-head"><span class="field-name">🏨 Hospedagem (5 noites)</span><span class="field-val" id="vHotel">R$ 2.100</span></div>
+              <input type="range" id="sHotel" min="650" max="3200" step="50" value="2100" />
+            </div>
+            <div class="field">
+              <div class="field-head"><span class="field-name">🍔 Alimentação Total (6 dias)</span><span class="field-val" id="vFood">R$ 1.500</span></div>
+              <input type="range" id="sFood" min="900" max="2400" step="50" value="1500" />
+            </div>
+            <div class="field">
+              <div class="field-head"><span class="field-name">🚕 Transporte Completo (BR + AR)</span><span class="field-val" id="vTrans">R$ 680</span></div>
+              <input type="range" id="sTrans" min="300" max="1100" step="20" value="680" />
+            </div>
+            <div class="field">
+              <div class="field-head"><span class="field-name">🛡️ Seguro + eSIM + Reserva</span><span class="field-val" id="vExtra">R$ 570</span></div>
+              <input type="range" id="sExtra" min="200" max="1000" step="20" value="570" />
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- TAB 2: RAIO-X PREÇOS REAIS -->
+    <section class="panel" id="tab-raiox">
+      <div class="alert-box">
+        <strong>🚨 Alerta Vermelho sobre os Ingressos:</strong> As vendas oficiais abriram no 2º semestre de 2026 no site da <strong>Movistar Arena</strong>. Nos sites de revenda (Viagogo/StubHub), o passe de 4 dias já aparece listado acima de <strong>US$ 571 (~R$ 3.350 só o ingresso!)</strong>. Por isso, conferir e garantir o ingresso oficial é o Passo Nº 1 em Janeiro!
+      </div>
+
+      <div class="card">
+        <div class="card-title">🍔 Por que a Alimentação está em R$ 250/dia?</div>
+        <div class="card-sub">Você fica 8 a 9 horas por dia dentro da Movistar Arena (proibido entrar com comida/bebida ou sair e voltar). Preços oficiais lá dentro hoje:</div>
+
+        <div class="audit-item">
+          <div class="audit-head"><span class="audit-title">Cheeseburger c/ batata (na Arena)</span><span class="audit-price">21.000 ARS (~R$ 79)</span></div>
+          <div class="audit-desc">Um único combo básico entre uma MD3 e outra.</div>
+        </div>
+        <div class="audit-item">
+          <div class="audit-head"><span class="audit-title">Água mineral ou Refri (na Arena)</span><span class="audit-price">6.000 ARS (~R$ 22,50)</span></div>
+          <div class="audit-desc">Duas garrafinhas de água por dia nos 4 dias já dão R$ 180.</div>
+        </div>
+        <div class="audit-item">
+          <div class="audit-head"><span class="audit-title">Copo de Cerveja (na Arena)</span><span class="audit-price">10.000 ARS (~R$ 37,50)</span></div>
+          <div class="audit-desc">Stella Artois / Patagonia na praça interna da arena.</div>
+        </div>
+        <div class="audit-item">
+          <div class="audit-head"><span class="audit-title">Restaurantes fora + Aeroportos</span><span class="audit-price">Preços de São Paulo</span></div>
+          <div class="audit-desc">Acabou a era do "dólar blue milagroso": hoje Buenos Aires custa igual capital brasileira.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🧾 Os Outros Custos Reais sem Maquiagem</div>
+        <div class="card-sub">Melhor planejar com tudo incluso e voltar com dinheiro sobrando no bolso:</div>
+
+        <div class="audit-item">
+          <div class="audit-head"><span class="audit-title">🏨 Hotel 3★ ou Studio Solo (5 noites)</span><span class="audit-price">R$ 2.100</span></div>
+          <div class="audit-desc">Em semana de evento para 15 mil pessoas + taxa de limpeza do Airbnb (US$ 35–45) + 15% do site + IOF. (Para comparação: agência oficial Turar/LST cobra US$ 1.485 = R$ 8.435 Single SEM avião e SEM comida!).</div>
+        </div>
+        <div class="audit-item">
+          <div class="audit-head"><span class="audit-title">✈️ Voo no Frio de Junho (7°C a 15°C)</span><span class="audit-price">R$ 1.950</span></div>
+          <div class="audit-desc">Inclui mala de mão de 10 kg (casacos pesados não cabem só em mochilinha escolar) e ~R$ 400 de taxas internacionais de embarque.</div>
+        </div>
+        <div class="audit-item">
+          <div class="audit-head"><span class="audit-title">🚕 Transporte + 🛡️ Seguro Obrigatório + eSIM</span><span class="audit-price">R$ 1.250</span></div>
+          <div class="audit-desc">Uber Ezeiza ida/volta solo (~R$ 310), Ubers às 23h saindo da arena no frio (~R$ 230), ida ao aeroporto no Brasil (~R$ 140), Seguro Viagem obrigatório por lei na Argentina (~R$ 120), chip eSIM (~R$ 100) e reserva/gorjetas (~R$ 350).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ARENA & BAIRROS -->
+    <section class="panel" id="tab-mapa">
+      <div class="card">
+        <div class="card-title">🏟️ O Palco: Movistar Arena (Villa Crespo)</div>
+        <div class="card-sub">Endereço: Humboldt 450, Villa Crespo, Buenos Aires — arena 100% fechada, moderna e climatizada p/ 15.000 torcedores.</div>
+        <div class="audit-item">
+          <div class="audit-head"><span class="audit-title">🥇 1º Lugar: Villa Crespo</span><span class="audit-price">5 a 15 min A PÉ</span></div>
+          <div class="audit-desc">O ouro do custo-benefício: você vai e volta a pé junto com a multidão, zera Uber em preço dinâmico na saída e tem mercados baratos (Día, Coto) em toda esquina.</div>
+        </div>
+        <div class="audit-item">
+          <div class="audit-head"><span class="audit-title">🥈 2º Lugar: Chacarita</span><span class="audit-price">5 a 12 min A PÉ</span></div>
+          <div class="audit-desc">Colado atrás da arena (Parque Los Andes) e ao lado da lendária pizzaria El Imperio de la Pizza p/ jantar pós-jogo.</div>
+        </div>
+        <div class="audit-item">
+          <div class="audit-head"><span class="audit-title">🥉 3º Lugar: Almagro / Abasto</span><span class="audit-price">6 min de Metrô (Linha B)</span></div>
+          <div class="audit-desc">Bairro residencial mais barato que Palermo, em linha reta pela Av. Corrientes até a Estação Dorrego (a catraca do metrô aceita cartão por aproximação!).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🗓️ Roteiro dos 6 Dias de Operação</div>
+        <div class="card-sub">Pensado para pegar voos mais baratos (quarta e segunda) e não perder nenhum mapa!</div>
+        <div class="audit-item"><strong>Quarta 16/06:</strong> Voo Brasil → Buenos Aires, check-in, compra de águas/café no mercado do bairro e reconhecimento da arena.</div>
+        <div class="audit-item"><strong>Quinta 17/06:</strong> Playoffs Dia 1 — Quartas de Final (2 séries MD3 na Movistar Arena).</div>
+        <div class="audit-item"><strong>Sexta 18/06:</strong> Playoffs Dia 2 — Quartas de Final (2 séries MD3 na Movistar Arena).</div>
+        <div class="audit-item"><strong>Sábado 19/06:</strong> Playoffs Dia 3 — Semifinais (2 séries MD3 pegando fogo!).</div>
+        <div class="audit-item"><strong>Domingo 20/06:</strong> Playoffs Dia 4 — Showmatch + GRANDE FINAL MD5 do Major! 🏆</div>
+        <div class="audit-item"><strong>Segunda 21/06:</strong> Compra de alfajores/vinhos, check-out tranquilo e voo de volta pro Brasil.</div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PLANO JAN-JUN & CHECKLIST -->
+    <section class="panel" id="tab-plano">
+      <div class="card">
+        <div class="card-title">✅ Seu Checklist Mês a Mês (Salva no seu celular!)</div>
+        <div class="card-sub">Marque o que você já conferiu ou resolveu — não precisa pagar tudo de uma vez!</div>
+        <div id="checklistContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Share Footer -->
+  <footer class="bottom-bar">
+    <div class="bottom-inner">
+      <button type="button" class="btn-wa" id="btnWhatsapp">📲 Mandar Minha Simulação no WhatsApp</button>
+      <button type="button" class="btn-copy" id="btnCopy">📋 Copiar</button>
+    </div>
+  </footer>
+
+  <script>
+    const PRESETS = {
+      low:  { label: 'Enxuto (-20%)',   ticket: 1240, flight: 1560, hotelSolo: 1680, hotelShared: 750,  food: 1200, transSolo: 544, transShared: 400, extra: 456 },
+      base: { label: 'Base Realista',   ticket: 1550, flight: 1950, hotelSolo: 2100, hotelShared: 850,  food: 1500, transSolo: 680, transShared: 480, extra: 570 },
+      high: { label: 'Margem (+20%)',   ticket: 1860, flight: 2340, hotelSolo: 2520, hotelShared: 1100, food: 1800, transSolo: 816, transShared: 600, extra: 684 }
+    };
+
+    const CHECK_ITEMS = [
+      { id: 'c1', month: 'Passo 0 • Documento Grátis', title: 'Conferir se meu RG tem menos de 10 anos', desc: 'Não precisa gastar R$ 430 com passaporte! Basta RG físico original com menos de 10 anos (CNH não entra na Argentina).' },
+      { id: 'c2', month: 'Janeiro / 2027 • Prioridade #1', title: 'Garantir o Ingresso Oficial dos 4 Dias', desc: 'Comprar no site oficial da Movistar Arena antes que sobre apenas revenda cara de R$ 3.300+.' },
+      { id: 'c3', month: 'Fevereiro / 2027 • Estadia', title: 'Travar Hospedagem (Villa Crespo / Almagro)', desc: 'Reservar com cancelamento grátis (ou rachar 1 Airbnb inteiro se 3–4 amigos confirmarem para economizar ~R$ 1.400!).' },
+      { id: 'c4', month: 'Março / 2027 • Janela do Voo', title: 'Comprar Passagem Aérea Ida (16/06) e Volta (21/06)', desc: '90 dias antes é o ponto doce de promoções. Parcelar no cartão para diluir ao longo do ano.' },
+      { id: 'c5', month: 'Abril e Maio / 2027 • Caixinha', title: 'Juntar Caixinha da Alimentação + Seguro Obrigatório', desc: 'Guardar o dinheiro de comida/transporte rendendo 100% CDI e emitir o Seguro Viagem obrigatório.' },
+      { id: 'c6', month: 'Junho / 2027 • Embarque', title: 'Cartão Wise/Nomad + Western Union + Partiu Major!', desc: 'Ativar eSIM de internet e embarcar dia 16/06 rumo à Movistar Arena!' }
+    ];
+
+    let state = {
+      preset: 'base',
+      shared: false,
+      theme: localStorage.getItem('major27_theme') || 'dark'
+    };
+
+    if (state.theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+
+    function fmt(n) {
+      return 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+    }
+
+    function applyPreset(key) {
+      state.preset = key;
+      const p = PRESETS[key];
+      document.getElementById('sTicket').value = p.ticket;
+      document.getElementById('sFlight').value = p.flight;
+      document.getElementById('sHotel').value = state.shared ? p.hotelShared : p.hotelSolo;
+      document.getElementById('sFood').value = p.food;
+      document.getElementById('sTrans').value = state.shared ? p.transShared : p.transSolo;
+      document.getElementById('sExtra').value = p.extra;
+
+      document.querySelectorAll('.tier-card').forEach(el => {
+        el.classList.toggle('active', el.dataset.preset === key);
+      });
+      updateCalc();
+    }
+
+    function updateCalc() {
+      const ticket = +document.getElementById('sTicket').value;
+      const flight = +document.getElementById('sFlight').value;
+      const hotel  = +document.getElementById('sHotel').value;
+      const food   = +document.getElementById('sFood').value;
+      const trans  = +document.getElementById('sTrans').value;
+      const extra  = +document.getElementById('sExtra').value;
+
+      const saved = +document.getElementById('savedRange').value;
+      const cardM = +document.getElementById('cardMonths').value;
+      const cashM = +document.getElementById('cashMonths').value;
+
+      document.getElementById('vTicket').textContent = fmt(ticket);
+      document.getElementById('vFlight').textContent = fmt(flight);
+      document.getElementById('vHotel').textContent  = fmt(hotel);
+      document.getElementById('vFood').textContent   = fmt(food);
+      document.getElementById('vTrans').textContent  = fmt(trans);
+      document.getElementById('vExtra').textContent  = fmt(extra);
+      document.getElementById('savedOut').textContent = fmt(saved);
+      document.getElementById('cardMonthsLbl').textContent = cardM + 'x';
+      document.getElementById('cashMonthsLbl').textContent = cashM + ' meses';
+      document.getElementById('cardMonthsOut').textContent = cardM;
+      document.getElementById('cashMonthsOut').textContent = cashM;
+
+      const grossTotal = ticket + flight + hotel + food + trans + extra;
+      const netTotal = Math.max(0, grossTotal - saved);
+
+      // Split between Card items (Ticket + Flight + Hotel) and Cash items (Food + Trans + Extra)
+      const cardGross = ticket + flight + hotel;
+      const cashGross = food + trans + extra;
+      const ratio = grossTotal > 0 ? netTotal / grossTotal : 0;
+      const cardNet = cardGross * ratio;
+      const cashNet = cashGross * ratio;
+
+      document.getElementById('netTotal').textContent = fmt(netTotal);
+      document.getElementById('avg10x').textContent = fmt(netTotal / 10) + '/mês';
+      document.getElementById('cardInstallment').textContent = fmt(cardNet / cardM) + '/mês';
+      document.getElementById('cashInstallment').textContent = fmt(cashNet / cashM) + '/mês';
+
+      // Preset labels update when share toggle flips
+      document.getElementById('presetLowLbl').textContent  = fmt(PRESETS.low.ticket + PRESETS.low.flight + (state.shared ? PRESETS.low.hotelShared : PRESETS.low.hotelSolo) + PRESETS.low.food + (state.shared ? PRESETS.low.transShared : PRESETS.low.transSolo) + PRESETS.low.extra);
+      document.getElementById('presetBaseLbl').textContent = fmt(PRESETS.base.ticket + PRESETS.base.flight + (state.shared ? PRESETS.base.hotelShared : PRESETS.base.hotelSolo) + PRESETS.base.food + (state.shared ? PRESETS.base.transShared : PRESETS.base.transSolo) + PRESETS.base.extra);
+      document.getElementById('presetHighLbl').textContent = fmt(PRESETS.high.ticket + PRESETS.high.flight + (state.shared ? PRESETS.high.hotelShared : PRESETS.high.hotelSolo) + PRESETS.high.food + (state.shared ? PRESETS.high.transShared : PRESETS.high.transSolo) + PRESETS.high.extra);
+
+      const parts = [
+        { name: 'Ingresso', val: ticket, color: '#f59e0b' },
+        { name: 'Passagem', val: flight, color: '#38bdf8' },
+        { name: 'Hospedagem', val: hotel, color: '#818cf8' },
+        { name: 'Alimentação', val: food, color: '#22c55e' },
+        { name: 'Transporte', val: trans, color: '#fb7185' },
+        { name: 'Seg/eSIM/Res', val: extra, color: '#a855f7' }
+      ];
+
+      document.getElementById('stackBar').innerHTML = parts.map(p => {
+        const w = grossTotal > 0 ? ((p.val / grossTotal) * 100).toFixed(1) : 0;
+        return `<div style="width:${w}%;background:${p.color}" title="${p.name}: ${fmt(p.val)}"></div>`;
+      }).join('');
+
+      document.getElementById('legendGrid').innerHTML = parts.map(p => `
+        <div class="leg-item">
+          <span style="display:flex;align-items:center;color:var(--muted)"><span class="dot" style="background:${p.color}"></span>${p.name}</span>
+          <strong>${fmt(p.val)}</strong>
+        </div>
+      `).join('');
+    }
+
+    function buildShareText() {
+      const name = document.getElementById('userName').value.trim();
+      const ticket = +document.getElementById('sTicket').value;
+      const flight = +document.getElementById('sFlight').value;
+      const hotel  = +document.getElementById('sHotel').value;
+      const food   = +document.getElementById('sFood').value;
+      const trans  = +document.getElementById('sTrans').value;
+      const extra  = +document.getElementById('sExtra').value;
+      const saved  = +document.getElementById('savedRange').value;
+      const cardM  = +document.getElementById('cardMonths').value;
+      const cashM  = +document.getElementById('cashMonths').value;
+
+      const gross = ticket + flight + hotel + food + trans + extra;
+      const net = Math.max(0, gross - saved);
+      const ratio = gross > 0 ? net / gross : 0;
+      const cardInst = ((ticket + flight + hotel) * ratio) / cardM;
+      const cashInst = ((food + trans + extra) * ratio) / cashM;
+
+      const who = name ? `*${name}*` : 'Eu';
+      const stayTxt = state.shared ? 'Rachando Airbnb/Uber (ou Hostel)' : '100% Solo (Hotel/Studio individual)';
+
+      return [
+        `🇦🇷🏆 *SIMULAÇÃO MAJOR CS2 ARGENTINA 2027*`,
+        `${who} simulei minha conta pro FiReMAJOR (16 a 21/06 na Movistar Arena):`,
+        ``,
+        `• *Modo:* ${stayTxt}`,
+        `• *Total Bruto:* ${fmt(gross)}${saved > 0 ? ` (já tenho ${fmt(saved)} p/ abater)` : ''}`,
+        `• *Meta Líquida:* *${fmt(net)}*`,
+        `💳 *Cartão (Voo+Estadia+Ingresso):* ${cardM}x de *${fmt(cardInst)}*`,
+        `🐷 *Caixinha Comida/Extras:* ${cashM}x de *${fmt(cashInst)}* até junho`,
+        ``,
+        `Simule a sua conta aqui: https://evandro-hetler.github.io/major-argentina-2027/ 🚀`
+      ].join('\n');
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Presets & Share Toggle
+    document.querySelectorAll('.tier-card').forEach(card => {
+      card.addEventListener('click', () => applyPreset(card.dataset.preset));
+    });
+
+    document.getElementById('shareSwitch').addEventListener('click', () => {
+      state.shared = !state.shared;
+      document.getElementById('shareToggle').classList.toggle('on', state.shared);
+      applyPreset(state.preset);
+    });
+
+    ['sTicket', 'sFlight', 'sHotel', 'sFood', 'sTrans', 'sExtra'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        document.querySelectorAll('.tier-card').forEach(el => el.classList.remove('active'));
+        updateCalc();
+      });
+    });
+
+    ['savedRange', 'cardMonths', 'cashMonths'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateCalc);
+    });
+
+    // Theme
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      if (state.theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      else document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('major27_theme', state.theme);
+    });
+
+    // Share buttons
+    document.getElementById('btnWhatsapp').addEventListener('click', () => {
+      const txt = encodeURIComponent(buildShareText());
+      window.open('https://wa.me/?text=' + txt, '_blank');
+    });
+
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      const btn = document.getElementById('btnCopy');
+      try {
+        await navigator.clipboard.writeText(buildShareText());
+        btn.textContent = '✅ Copiado!';
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = buildShareText();
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.textContent = '✅ Copiado!';
+      }
+      setTimeout(() => { btn.textContent = '📋 Copiar'; }, 2200);
+    });
+
+    // Checklist persistence
+    function renderChecklist() {
+      const savedChecks = JSON.parse(localStorage.getItem('major27_checks') || '{}');
+      const box = document.getElementById('checklistContainer');
+      box.innerHTML = CHECK_ITEMS.map(item => {
+        const checked = !!savedChecks[item.id];
+        return `
+          <label class="check-row ${checked ? 'done' : ''}">
+            <input type="checkbox" data-cid="${item.id}" ${checked ? 'checked' : ''} />
+            <div>
+              <div class="check-month">${item.month}</div>
+              <div class="check-title">${item.title}</div>
+              <div class="check-desc">${item.desc}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      box.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const cur = JSON.parse(localStorage.getItem('major27_checks') || '{}');
+          cur[chk.dataset.cid] = chk.checked;
+          localStorage.setItem('major27_checks', JSON.stringify(cur));
+          renderChecklist();
+        });
+      });
+    }
+
+    // Countdown to June 17, 2027 13:00 ART (UTC-3)
+    function tickCountdown() {
+      const target = new Date('2027-06-17T13:00:00-03:00').getTime();
+      const diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      document.getElementById('cdDays').textContent = d;
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+    }
+
+    applyPreset('base');
+    renderChecklist();
+    tickCountdown();
+    setInterval(tickCountdown, 30000);
+  </script>
+</body>
+</html>
