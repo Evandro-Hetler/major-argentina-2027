@@ -439,6 +439,15 @@
       .mobile-dock { display: none; }
       body { padding-bottom: 40px; }
     }
+    @media print {
+      .topbar, .nav-strip, .mobile-dock, .btn-primary, .btn-sec-row, .btn-ghost { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .shell { display: block !important; max-width: 100% !important; }
+      .view-panel { display: block !important; page-break-inside: avoid; }
+      .panel-box { box-shadow: none !important; border: 1px solid #cbd5e1 !important; margin-bottom: 12px !important; }
+    }
+    .baires-node { cursor: pointer; transition: transform 0.15s, opacity 0.15s; }
+    .baires-node:hover { opacity: 1; }
   </style>
 </head>
 <body>
@@ -461,6 +470,10 @@
       </div>
 
       <div class="top-actions">
+        <button class="btn-ghost" id="btnPrintPdf" type="button" title="Salvar ou imprimir dossiê completo em PDF">
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Gerar PDF</span>
+        </button>
         <a class="btn-ghost" href="./Planejamento_Major_CS2_Argentina_2027.xlsx" download title="Baixar planilha Excel com fórmulas">
           <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Planilha .XLSX</span>
@@ -650,7 +663,29 @@
               </div>
               <div class="ctrl-group">
                 <div class="ctrl-label"><span>Tarifa Aérea Ida/Volta c/ Taxas</span><span class="val" id="lblFlightCustom">R$ 1.950</span></div>
-                <input type="range" id="rngFlight" min="1050" max="3600" step="50" value="1950" />
+                <input type="range" id="rngFlight" min="450" max="3600" step="50" value="1950" />
+              </div>
+            </div>
+
+            <!-- Miles vs Cash Sub-Engine -->
+            <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                <span class="mono" style="font-size:11.5px;color:var(--amber);font-weight:700;">SIMULADOR DE EMISSÃO COM MILHAS (SMILES / LATAM PASS / AZUL)</span>
+                <button type="button" class="btn-ghost" id="btnApplyMiles" style="padding:4px 10px;border-color:var(--cyan);color:var(--cyan);">Aplicar Custo das Milhas no Voo</button>
+              </div>
+              <div class="grid-3">
+                <div class="ctrl-group">
+                  <div class="ctrl-label"><span>Milhas Ida + Volta</span><span class="val" id="lblMilesQty">46.000</span></div>
+                  <input type="range" id="rngMilesQty" min="0" max="100000" step="2000" value="46000" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-label"><span>Custo do seu Milheiro</span><span class="val" id="lblMilesCpm">R$ 17,50</span></div>
+                  <input type="range" id="rngMilesCpm" min="0" max="35" step="0.5" value="17.5" />
+                </div>
+                <div style="padding:8px 11px;background:var(--bg-2);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;">
+                  <div class="mono" style="font-size:10.5px;color:var(--text-2);">CUSTO MILHAS + R$ 410 TAXAS EMBARQUE</div>
+                  <div class="mono" style="font-size:15px;font-weight:700;color:var(--green);" id="outMilesTotal">R$ 1.215 (Poupa R$ 735)</div>
+                </div>
               </div>
             </div>
           </div>
@@ -980,6 +1015,91 @@
             <span class="panel-tag">LOGÍSTICA DE SAÍDA ÀS 23H</span>
           </div>
           <div class="panel-body">
+            <!-- Interactive Vector Tactical Map of Buenos Aires -->
+            <div style="display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:16px;" class="grid-2">
+              <div style="background:var(--bg-0);border:1px solid var(--line);padding:12px;">
+                <div class="mono" style="font-size:10.5px;color:var(--text-2);margin-bottom:6px;">MAPA TÁTICO VETORIAL • CLIQUE NOS PONTOS PARA INSPECIONAR ROTA</div>
+                <svg viewBox="0 0 420 250" width="100%">
+                  <!-- Rio de la Plata Coastline -->
+                  <polygon points="210,0 420,0 420,95 365,68 295,42 230,18" fill="rgba(56,189,248,0.09)" stroke="rgba(56,189,248,0.25)" stroke-width="1"/>
+                  <text x="345" y="28" fill="#38bdf8" opacity="0.55" font-family="JetBrains Mono,monospace" font-size="9">RÍO DE LA PLATA</text>
+
+                  <!-- Subte Line B (Red Line: Obelisco -> Almagro -> Villa Crespo/Dorrego -> Chacarita) -->
+                  <polyline points="335,142 255,140 185,124 145,114" fill="none" stroke="#f43f5e" stroke-width="3" stroke-dasharray="6,3"/>
+                  <text x="260" y="154" fill="#f43f5e" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="700">SUBTE LINHA B (VERMELHA)</text>
+
+                  <!-- Highway to Ezeiza -->
+                  <line x1="185" y1="124" x2="46" y2="222" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" stroke-dasharray="3,3"/>
+                  <!-- Route to Aeroparque -->
+                  <line x1="185" y1="124" x2="265" y2="52" stroke="rgba(56,189,248,0.3)" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+                  <!-- Node: Ezeiza (EZE) -->
+                  <g class="baires-node" data-mapnode="eze">
+                    <circle cx="46" cy="222" r="9" fill="#1e293b" stroke="#94a3b8" stroke-width="1.8"/>
+                    <text x="46" y="225" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono,monospace" font-size="7.5" font-weight="700">EZE</text>
+                    <text x="62" y="226" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="8.5">Ezeiza (32 km)</text>
+                  </g>
+
+                  <!-- Node: Aeroparque (AEP) -->
+                  <g class="baires-node" data-mapnode="aep">
+                    <circle cx="265" cy="52" r="9" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.8"/>
+                    <text x="265" y="55" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono,monospace" font-size="7.5" font-weight="700">AEP</text>
+                    <text x="280" y="55" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="8.5">Aeroparque (7 km)</text>
+                  </g>
+
+                  <!-- Node: Palermo Soho -->
+                  <g class="baires-node" data-mapnode="pa">
+                    <circle cx="222" cy="88" r="8" fill="#3b0764" stroke="#c084fc" stroke-width="1.6"/>
+                    <text x="234" y="91" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="9" font-weight="600">Palermo Soho</text>
+                  </g>
+
+                  <!-- Node: Chacarita -->
+                  <g class="baires-node" data-mapnode="ch">
+                    <circle cx="145" cy="114" r="8.5" fill="#064e3b" stroke="#10b981" stroke-width="1.8"/>
+                    <text x="78" y="110" fill="#10b981" font-family="Inter,sans-serif" font-size="9" font-weight="700">Chacarita</text>
+                  </g>
+
+                  <!-- Node: Almagro / Abasto -->
+                  <g class="baires-node" data-mapnode="al">
+                    <circle cx="255" cy="140" r="8.5" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+                    <text x="242" y="128" fill="#34d399" font-family="Inter,sans-serif" font-size="9" font-weight="700">Almagro</text>
+                  </g>
+
+                  <!-- Node: Microcentro / Obelisco -->
+                  <g class="baires-node" data-mapnode="mc">
+                    <circle cx="335" cy="142" r="7.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+                    <text x="347" y="145" fill="#94a3b8" font-family="Inter,sans-serif" font-size="8.5">Obelisco</text>
+                  </g>
+
+                  <!-- Node: Usina del Arte (La Boca - Stages 1-3) -->
+                  <g class="baires-node" data-mapnode="boca">
+                    <circle cx="362" cy="202" r="7" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
+                    <text x="282" y="218" fill="#64748b" font-family="JetBrains Mono,monospace" font-size="8">La Boca (Stages 1–3)</text>
+                  </g>
+
+                  <!-- CENTERPIECE: MOVISTAR ARENA / VILLA CRESPO -->
+                  <g class="baires-node" data-mapnode="vc">
+                    <circle cx="185" cy="124" r="15" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="1.2"/>
+                    <circle cx="185" cy="124" r="9" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+                    <text x="150" y="152" fill="#fbbf24" font-family="Chakra Petch,sans-serif" font-size="10.5" font-weight="700">MOVISTAR ARENA (V. CRESPO)</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div style="background:var(--bg-2);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+                <div id="mapNodeDetail">
+                  <div class="mono" style="font-size:11px;color:var(--amber);font-weight:700;">PONTO SELECIONADO // VILLA CRESPO (ALVO PRINCIPAL)</div>
+                  <div style="font-size:15px;font-weight:700;margin:4px 0 6px;">Movistar Arena — Humboldt 450</div>
+                  <p style="font-size:12.5px;color:var(--text-1);line-height:1.55;">
+                    Ficar hospedado em <strong>Villa Crespo</strong> coloca você dentro de um raio de 400m a 1,2 km do estádio. Na saída das séries MD3 às 22h30–23h30 (7°C), você caminha 10 minutos pela Av. Corrientes iluminada junto com milhares de fãs, zerando gastos com Uber em tarifa dinâmica e tendo supermercados Coto e Día na esquina.
+                  </p>
+                </div>
+                <button type="button" class="btn-sec" id="btnApplyMapNeighborhood" style="margin-top:12px;border-color:var(--amber);color:var(--amber);">
+                  Aplicar Villa Crespo na Minha Simulação
+                </button>
+              </div>
+            </div>
+
             <div class="table-wrap">
               <table class="t-table">
                 <thead>
@@ -1099,6 +1219,27 @@
             </div>
 
             <div id="squadListWrap"></div>
+
+            <!-- Real-time Group Airbnb Rateio Calculator -->
+            <div style="margin-top:16px;padding:14px;background:var(--bg-0);border:1px solid var(--line-strong);">
+              <div class="mono" style="font-size:11px;color:var(--cyan);font-weight:700;margin-bottom:4px;">CALCULADORA DE RATEIO DE AIRBNB ENCONTRADO PELO GRUPO</div>
+              <div style="font-size:12px;color:var(--text-2);margin-bottom:10px;">
+                Achou um apartamento real no Airbnb/Booking para os 5 dias? Digite o valor total do anúncio (já com taxas) para dividir pelos integrantes do Lobby acima:
+              </div>
+              <div class="grid-3" style="align-items:end;">
+                <div class="ctrl-group">
+                  <label class="ctrl-label">Valor Total do Apê p/ 5 Noites (R$)</label>
+                  <input type="number" id="inpRealAirbnbTotal" class="mono" value="3200" min="600" max="15000" step="50" />
+                </div>
+                <div style="padding:9px 12px;background:var(--bg-2);border:1px solid var(--line);">
+                  <div class="mono" style="font-size:10.5px;color:var(--text-2);">COTA P/ CADA INTEGRANTE DO LOBBY</div>
+                  <div class="mono" style="font-size:17px;font-weight:700;color:var(--amber);" id="outAirbnbShare">R$ 3.200</div>
+                </div>
+                <button type="button" class="btn-sec" id="btnUseAirbnbShare" style="height:40px;border-color:var(--green);color:var(--green);">
+                  Usar Essa Cota no Meu Orçamento
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1830,6 +1971,74 @@
       document.getElementById('rngFxUsd').addEventListener('input', e => { state.fxUsd = +e.target.value; recomputeFoodFromMatrix(); renderAll(); });
       document.getElementById('rngFxArs').addEventListener('input', e => { state.fxArs = +e.target.value; recomputeFoodFromMatrix(); renderAll(); });
       document.getElementById('inpPocketArs').addEventListener('input', renderFxModule);
+      document.getElementById('btnPrintPdf').addEventListener('click', () => window.print());
+
+      // Miles Sub-Engine
+      function updateMilesPreview() {
+        const qty = +document.getElementById('rngMilesQty').value;
+        const cpm = +document.getElementById('rngMilesCpm').value;
+        const boardingTaxes = 410;
+        const totalMilesCost = Math.round((qty / 1000) * cpm + boardingTaxes);
+        document.getElementById('lblMilesQty').textContent = qty.toLocaleString('pt-BR');
+        document.getElementById('lblMilesCpm').textContent = 'R$ ' + cpm.toFixed(2).replace('.', ',');
+        const diff = state.flight - totalMilesCost;
+        document.getElementById('outMilesTotal').textContent =
+          diff > 0 ? `${fmtBRL(totalMilesCost)} (Poupa ${fmtBRL(diff)})` : `${fmtBRL(totalMilesCost)}`;
+        return totalMilesCost;
+      }
+      document.getElementById('rngMilesQty').addEventListener('input', updateMilesPreview);
+      document.getElementById('rngMilesCpm').addEventListener('input', updateMilesPreview);
+      document.getElementById('btnApplyMiles').addEventListener('click', () => {
+        state.flight = updateMilesPreview();
+        document.getElementById('rngFlight').value = state.flight;
+        renderAll();
+      });
+
+      // Interactive Vector Map Nodes of Buenos Aires
+      const MAP_NODES = {
+        vc:   { nb: 'vc', title: 'Movistar Arena — Villa Crespo (Humboldt 450)', tag: 'ALVO PRINCIPAL • MELHOR CUSTO-BENEFÍCIO', body: 'Raio de 400m a 1,2 km da arena. Volta a pé em 5–14 min pela Av. Corrientes iluminada junto com a multidão, zerando Uber dinâmico às 23h e cercado de mercados Coto/Día e bodegones baratos.', btn: 'Aplicar Villa Crespo na Minha Simulação' },
+        ch:   { nb: 'ch', title: 'Chacarita — Parque Los Andes / Est. Lacroze', tag: 'A PÉ DA ARENA • POLO GASTRONÔMICO', body: 'Fica literalmente atrás da Movistar Arena (6–12 min de caminhada plana). Casa da lendária pizzaria El Imperio de la Pizza para comer uma fatia gigante pós-jogo.', btn: 'Aplicar Chacarita na Minha Simulação' },
+        al:   { nb: 'al', title: 'Almagro / Abasto — Eixo Av. Corrientes', tag: 'CAMPEÃO DE ECONOMIA • LINHA B DIRETA', body: 'Diárias ~16% mais baratas que Villa Crespo e ~35% mais baratas que Palermo. Linha B Vermelha deixa na estação Dorrego em 6 minutos (ou Uber noturno de ~R$ 18).', btn: 'Aplicar Almagro na Minha Simulação' },
+        pa:   { nb: 'pa', title: 'Palermo Soho / Hollywood', tag: 'VIDA NOTURNA • PREÇO INFLACIONADO (+26%)', body: 'Bairro nobre e turístico a ~2,5 km da arena. Excelente infraestrutura de bares, porém cobra "preço para gringo" tanto no Airbnb quanto em qualquer restaurante.', btn: 'Aplicar Palermo na Minha Simulação' },
+        aep:  { nb: null, airport: 'aep', title: 'Aeroparque Jorge Newbery (AEP) — 7 km', tag: 'AEROPORTO CENTRAL • MELHOR DESEMBARQUE', body: 'Fica dentro da cidade, à beira do Rio da Prata. Um Uber/Cabify até Villa Crespo leva 15–20 min e custa cerca de 11.000 ARS (~R$ 42 o carro todo!).', btn: 'Definir Pouso pelo Aeroparque (AEP)' },
+        eze:  { nb: null, airport: 'eze', title: 'Aeroporto Internacional de Ezeiza (EZE) — 32 km', tag: 'AEROPORTO INTERNACIONAL • 45–60 MIN', body: 'Fica fora da capital. Corrida de Uber/Cabify até Villa Crespo custa ~40.000 ARS (~R$ 155 por trecho solo, ou ~R$ 39 por pessoa dividindo em 4 amigos).', btn: 'Definir Pouso por Ezeiza (EZE)' },
+        mc:   { nb: 'al', title: 'Microcentro / Obelisco — 7 km', tag: 'HOTÉIS ECONÔMICOS • CONECTADO PELA LINHA B', body: 'Farta oferta de hotéis 2–3 estrelas com café incluso, a 22 min diretos pela Linha B do Subte. Atenção domingo: se a Final MD5 passar das 23h, volte de Uber.', btn: 'Simular Custo Similar (Eixo Linha B)' },
+        boca: { nb: null, title: 'Usina del Arte (La Boca) — Stages 1 a 3', tag: 'ATENÇÃO: NÃO É O LOCAL DOS PLAYOFFS!', body: 'A Usina del Arte sedia apenas as fases iniciais (31/maio a meados de junho). Os Playoffs de 17 a 20 de junho NÃO são em La Boca — são 100% na Movistar Arena (Villa Crespo)!', btn: null }
+      };
+      let selectedMapKey = 'vc';
+      document.querySelectorAll('.baires-node').forEach(node => {
+        node.addEventListener('click', () => {
+          selectedMapKey = node.getAttribute('data-mapnode');
+          const info = MAP_NODES[selectedMapKey];
+          if (!info) return;
+          document.getElementById('mapNodeDetail').innerHTML = `
+            <div class="mono" style="font-size:11px;color:var(--amber);font-weight:700;">${info.tag}</div>
+            <div style="font-size:15px;font-weight:700;margin:4px 0 6px;">${info.title}</div>
+            <p style="font-size:12.5px;color:var(--text-1);line-height:1.55;">${info.body}</p>
+          `;
+          const applyBtn = document.getElementById('btnApplyMapNeighborhood');
+          if (info.btn) {
+            applyBtn.style.display = 'inline-flex';
+            applyBtn.textContent = info.btn;
+          } else {
+            applyBtn.style.display = 'none';
+          }
+        });
+      });
+      document.getElementById('btnApplyMapNeighborhood').addEventListener('click', () => {
+        const info = MAP_NODES[selectedMapKey];
+        if (!info) return;
+        if (info.nb) {
+          state.neighborhood = info.nb;
+          document.getElementById('selNeighborhood').value = info.nb;
+        }
+        if (info.airport) {
+          state.airportAR = info.airport;
+          document.getElementById('selAirportAR').value = info.airport;
+        }
+        recomputeHotelFromParams();
+        renderAll();
+      });
 
       // Share & Copy
       function openWhatsApp() {
@@ -1884,6 +2093,10 @@
       function renderSquad() {
         const list = getSquad();
         document.getElementById('squadCountTag').textContent = `${list.length} INTEGRANTE${list.length > 1 ? 'S' : ''}`;
+        const airbnbTot = +document.getElementById('inpRealAirbnbTotal').value || 3200;
+        const perMember = Math.round(airbnbTot / Math.max(1, list.length));
+        const shareEl = document.getElementById('outAirbnbShare');
+        if (shareEl) shareEl.textContent = `${fmtBRL(perMember)} (${list.length}P)`;
         const wrap = document.getElementById('squadListWrap');
         wrap.innerHTML = list.map((m, idx) => `
           <div class="squad-row">
@@ -1970,6 +2183,17 @@
 
       loadStateFromHash();
       renderSquad();
+      document.getElementById('inpRealAirbnbTotal').addEventListener('input', renderSquad);
+      document.getElementById('btnUseAirbnbShare').addEventListener('click', () => {
+        const list = getSquad();
+        const airbnbTot = +document.getElementById('inpRealAirbnbTotal').value || 3200;
+        state.squadSize = Math.min(5, Math.max(1, list.length));
+        document.getElementById('selSquadSize').value = String(state.squadSize);
+        state.hotel = Math.round(airbnbTot / Math.max(1, list.length));
+        document.getElementById('rngHotel').value = state.hotel;
+        renderAll();
+      });
+      updateMilesPreview();
       renderChecklist();
       tick();
       setInterval(tick, 60000);
