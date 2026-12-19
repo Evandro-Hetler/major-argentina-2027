@@ -174,12 +174,12 @@
     }
     .nav-inner::-webkit-scrollbar { display: none; }
     .nav-tab {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 16px;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 11px 13px;
       background: transparent; border: none; border-bottom: 2px solid transparent;
       color: var(--text-2);
       font-family: var(--font-display);
-      font-size: 13.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
       cursor: pointer; white-space: nowrap; transition: 0.15s;
     }
     .nav-tab:hover { color: var(--text-0); }
@@ -292,7 +292,7 @@
       background: var(--amber-dim);
       color: var(--text-0);
     }
-    .seg-btn .s-top { font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; width: 100%; }
+    .seg-btn .s-top { font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; width: 100%; }
     .seg-btn .s-sub { font-size: 11px; color: var(--text-2); font-family: var(--font-mono); }
 
     /* Interactive Arena SVG Map */
@@ -512,7 +512,7 @@
       <button class="nav-tab" data-view="squad">
         <span class="nav-num">05</span>
         <svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <span>Lobby da Galera &amp; Checklist</span>
+        <span>Lobby &amp; Checklist</span>
       </button>
     </div>
   </nav>
@@ -578,13 +578,13 @@
                   <path id="zone-alta" class="arena-zone" data-sector="alta"
                     d="M 22 65 C 20 185, 75 236, 150 236 C 225 236, 280 185, 278 65 L 244 65 C 245 162, 205 202, 150 202 C 95 202, 55 162, 56 65 Z"
                     fill="#0284c7" stroke="#38bdf8" stroke-width="1.2"/>
-                  <text x="150" y="223" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" pointer-events="none">PLATEA ALTA (301–317)</text>
+                  <text x="150" y="218" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" pointer-events="none">PLATEA ALTA (301–317)</text>
 
                   <!-- Middle Bowl: Platea Baja (102-118) -->
                   <path id="zone-baja" class="arena-zone" data-sector="baja"
                     d="M 60 65 C 60 155, 98 194, 150 194 C 202 194, 240 155, 240 65 L 204 65 C 204 132, 182 158, 150 158 C 118 158, 96 132, 96 65 Z"
                     fill="#d97706" stroke="#fbbf24" stroke-width="1.2"/>
-                  <text x="150" y="180" text-anchor="middle" fill="#090b10" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" pointer-events="none">PLATEA BAJA (102–118)</text>
+                  <text x="150" y="175" text-anchor="middle" fill="#090b10" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" pointer-events="none">PLATEA BAJA (102–118)</text>
 
                   <!-- Floor: Campo Sentado -->
                   <rect id="zone-campo" class="arena-zone" data-sector="campo"
@@ -1022,16 +1022,16 @@
                 <svg viewBox="0 0 420 250" width="100%">
                   <!-- Rio de la Plata Coastline -->
                   <polygon points="210,0 420,0 420,95 365,68 295,42 230,18" fill="rgba(56,189,248,0.09)" stroke="rgba(56,189,248,0.25)" stroke-width="1"/>
-                  <text x="345" y="28" fill="#38bdf8" opacity="0.55" font-family="JetBrains Mono,monospace" font-size="9">RÍO DE LA PLATA</text>
+                  <text x="408" y="24" text-anchor="end" fill="#38bdf8" opacity="0.65" font-family="JetBrains Mono,monospace" font-size="8.5">RÍO DE LA PLATA</text>
 
                   <!-- Subte Line B (Red Line: Obelisco -> Almagro -> Villa Crespo/Dorrego -> Chacarita) -->
-                  <polyline points="335,142 255,140 185,124 145,114" fill="none" stroke="#f43f5e" stroke-width="3" stroke-dasharray="6,3"/>
-                  <text x="260" y="154" fill="#f43f5e" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="700">SUBTE LINHA B (VERMELHA)</text>
+                  <polyline points="342,146 258,144 185,130 132,120" fill="none" stroke="#f43f5e" stroke-width="3" stroke-dasharray="6,3"/>
+                  <text x="292" y="166" text-anchor="middle" fill="#f43f5e" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="700">SUBTE LINHA B (VERMELHA)</text>
 
                   <!-- Highway to Ezeiza -->
-                  <line x1="185" y1="124" x2="46" y2="222" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" stroke-dasharray="3,3"/>
+                  <line x1="185" y1="130" x2="46" y2="222" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" stroke-dasharray="3,3"/>
                   <!-- Route to Aeroparque -->
-                  <line x1="185" y1="124" x2="265" y2="52" stroke="rgba(56,189,248,0.3)" stroke-width="1.5" stroke-dasharray="3,3"/>
+                  <line x1="185" y1="130" x2="262" y2="48" stroke="rgba(56,189,248,0.3)" stroke-width="1.5" stroke-dasharray="3,3"/>
 
                   <!-- Node: Ezeiza (EZE) -->
                   <g class="baires-node" data-mapnode="eze">
@@ -1042,46 +1042,47 @@
 
                   <!-- Node: Aeroparque (AEP) -->
                   <g class="baires-node" data-mapnode="aep">
-                    <circle cx="265" cy="52" r="9" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.8"/>
-                    <text x="265" y="55" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono,monospace" font-size="7.5" font-weight="700">AEP</text>
-                    <text x="280" y="55" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="8.5">Aeroparque (7 km)</text>
+                    <circle cx="262" cy="48" r="9" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.8"/>
+                    <text x="262" y="51" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono,monospace" font-size="7.5" font-weight="700">AEP</text>
+                    <text x="276" y="51" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="8.5">Aeroparque (7 km)</text>
                   </g>
 
                   <!-- Node: Palermo Soho -->
                   <g class="baires-node" data-mapnode="pa">
-                    <circle cx="222" cy="88" r="8" fill="#3b0764" stroke="#c084fc" stroke-width="1.6"/>
-                    <text x="234" y="91" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="9" font-weight="600">Palermo Soho</text>
+                    <circle cx="232" cy="84" r="7.5" fill="#3b0764" stroke="#c084fc" stroke-width="1.6"/>
+                    <text x="244" y="87" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="8.5" font-weight="600">Palermo Soho</text>
                   </g>
 
                   <!-- Node: Chacarita -->
                   <g class="baires-node" data-mapnode="ch">
-                    <circle cx="145" cy="114" r="8.5" fill="#064e3b" stroke="#10b981" stroke-width="1.8"/>
-                    <text x="78" y="110" fill="#10b981" font-family="Inter,sans-serif" font-size="9" font-weight="700">Chacarita</text>
+                    <circle cx="132" cy="120" r="8" fill="#064e3b" stroke="#10b981" stroke-width="1.8"/>
+                    <text x="118" y="123" text-anchor="end" fill="#10b981" font-family="Inter,sans-serif" font-size="9" font-weight="700">Chacarita</text>
                   </g>
 
                   <!-- Node: Almagro / Abasto -->
                   <g class="baires-node" data-mapnode="al">
-                    <circle cx="255" cy="140" r="8.5" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
-                    <text x="242" y="128" fill="#34d399" font-family="Inter,sans-serif" font-size="9" font-weight="700">Almagro</text>
+                    <circle cx="258" cy="144" r="8" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+                    <text x="258" y="131" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="9" font-weight="700">Almagro</text>
                   </g>
 
                   <!-- Node: Microcentro / Obelisco -->
                   <g class="baires-node" data-mapnode="mc">
-                    <circle cx="335" cy="142" r="7.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
-                    <text x="347" y="145" fill="#94a3b8" font-family="Inter,sans-serif" font-size="8.5">Obelisco</text>
+                    <circle cx="342" cy="146" r="7.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+                    <text x="354" y="149" fill="#94a3b8" font-family="Inter,sans-serif" font-size="8.5">Obelisco</text>
                   </g>
 
                   <!-- Node: Usina del Arte (La Boca - Stages 1-3) -->
                   <g class="baires-node" data-mapnode="boca">
-                    <circle cx="362" cy="202" r="7" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
-                    <text x="282" y="218" fill="#64748b" font-family="JetBrains Mono,monospace" font-size="8">La Boca (Stages 1–3)</text>
+                    <circle cx="362" cy="208" r="7" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
+                    <text x="350" y="211" text-anchor="end" fill="#64748b" font-family="JetBrains Mono,monospace" font-size="8">La Boca (Stages 1–3)</text>
                   </g>
 
                   <!-- CENTERPIECE: MOVISTAR ARENA / VILLA CRESPO -->
                   <g class="baires-node" data-mapnode="vc">
-                    <circle cx="185" cy="124" r="15" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="1.2"/>
-                    <circle cx="185" cy="124" r="9" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
-                    <text x="150" y="152" fill="#fbbf24" font-family="Chakra Petch,sans-serif" font-size="10.5" font-weight="700">MOVISTAR ARENA (V. CRESPO)</text>
+                    <circle cx="185" cy="130" r="14" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="1.2"/>
+                    <circle cx="185" cy="130" r="8.5" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+                    <rect x="112" y="95" width="146" height="15" rx="3" fill="#080a0f" opacity="0.88"/>
+                    <text x="185" y="106" text-anchor="middle" fill="#fbbf24" font-family="Chakra Petch,sans-serif" font-size="9.5" font-weight="700">MOVISTAR ARENA (V. CRESPO)</text>
                   </g>
                 </svg>
               </div>
@@ -1559,33 +1560,38 @@
           rows.push({ mName: months[m], trig: triggers[m], card: cardThisM, cash: cashThisM, tot, cdi: m < 6 ? cdiBalance : 0 });
         }
 
-        // SVG Bar Chart
-        const maxBar = Math.max(peakMonthVal, state.budgetCap, 400) * 1.15;
-        const chartH = 150;
-        const capY = Math.round(chartH - (state.budgetCap / maxBar) * chartH) + 16;
+        // SVG Bar Chart (draw threshold line BEFORE value pills so numbers are always crisp & unobstructed)
+        const maxBar = Math.max(peakMonthVal, state.budgetCap, 400) * 1.22;
+        const chartH = 152;
+        const topPad = 24;
+        const capY = Math.round(chartH - (state.budgetCap / maxBar) * chartH) + topPad;
 
         const barsSvg = rows.map((r, i) => {
           const x = 22 + i * 56;
           const cardH = Math.round((r.card / maxBar) * chartH);
           const cashH = Math.round((r.cash / maxBar) * chartH);
-          const yCard = 16 + chartH - cardH;
+          const yCard = topPad + chartH - cardH;
           const yCash = yCard - cashH;
-          const totLbl = r.tot > 0 ? Math.round(r.tot) : '';
+          const totLbl = r.tot > 0 ? String(Math.round(r.tot)) : '';
+          const lblY = Math.max(13, yCash - 6);
+          const pill = totLbl ? `<rect x="${x + 1}" y="${lblY - 9}" width="32" height="12" rx="2" fill="#080a0f" opacity="0.88"/>` : '';
           return `
             <g>
               <rect x="${x}" y="${yCard}" width="34" height="${cardH}" fill="#38bdf8" opacity="0.9"/>
               <rect x="${x}" y="${yCash}" width="34" height="${cashH}" fill="#10b981" opacity="0.9"/>
-              <text x="${x + 17}" y="${Math.max(11, yCash - 5)}" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono,monospace" font-size="9.5">${totLbl}</text>
-              <text x="${x + 17}" y="${chartH + 32}" text-anchor="middle" fill="${i === 5 ? '#fbbf24' : '#7e8ca3'}" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">${r.mName}</text>
+              ${pill}
+              <text x="${x + 17}" y="${lblY}" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="600">${totLbl}</text>
+              <text x="${x + 17}" y="${topPad + chartH + 16}" text-anchor="middle" fill="${i === 5 ? '#fbbf24' : '#7e8ca3'}" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">${r.mName}</text>
             </g>`;
         }).join('');
 
         document.getElementById('cashflowSvgWrap').innerHTML = `
-          <svg viewBox="0 0 700 192" width="100%" style="min-width:560px;">
-            <line x1="12" y1="${16 + chartH}" x2="690" y2="${16 + chartH}" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          <svg viewBox="0 0 700 202" width="100%" style="min-width:560px;">
+            <line x1="12" y1="${topPad + chartH}" x2="690" y2="${topPad + chartH}" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
             <line x1="12" y1="${capY}" x2="690" y2="${capY}" stroke="#f43f5e" stroke-width="1.4" stroke-dasharray="5,4"/>
-            <text x="686" y="${Math.max(12, capY - 4)}" text-anchor="end" fill="#f43f5e" font-family="JetBrains Mono,monospace" font-size="9.5">TETO: ${fmtBRL(state.budgetCap)}</text>
             ${barsSvg}
+            <rect x="568" y="${Math.max(2, capY - 14)}" width="120" height="13" rx="2" fill="#080a0f" opacity="0.92"/>
+            <text x="685" y="${Math.max(12, capY - 4)}" text-anchor="end" fill="#f43f5e" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">TETO: ${fmtBRL(state.budgetCap)}</text>
           </svg>`;
 
         // Diagnostic
@@ -1617,24 +1623,24 @@
           ? `* Parcelando em ${cm}x compras feitas em Fev/Mar, restam ${fmtBRL(spill2028)} em parcelas residuais para Jan–Fev/2028.`
           : `* 100% do custo líquido (${fmtBRL(net)}) quitado dentro do ano de 2027.`;
 
-        // Tornado Sensitivity SVG
+        // Tornado Sensitivity SVG (dedicated label column 0..248, left bars 255..438, right bars 438..665)
         const factors = [
           { label: 'Estadia: Rachar Apê 4x vs. Reservar Tarde', low: -1250, high: 735 },
-          { label: 'Ingresso: Lote Base Oficial vs. Revenda Viagogo', low: -430, high: 1900 },
-          { label: 'Aéreo: Promo Antecipada vs. Compra <30 dias', low: -500, high: 950 },
-          { label: 'Alimentação: Mercado/Bodegón vs. Parrilla+Cerveja', low: -420, high: 650 },
-          { label: 'Câmbio & Pagamento: WU/Wise vs. Cartão Crédito BR', low: -180, high: 380 }
+          { label: 'Ingresso: Lote Base Oficial vs. Viagogo', low: -430, high: 1900 },
+          { label: 'Aéreo: Promo Antecipada vs. <30 dias', low: -500, high: 950 },
+          { label: 'Alimentação: Mercado vs. Parrilla+Cerveja', low: -420, high: 650 },
+          { label: 'Câmbio: WU/Wise vs. Cartão Crédito BR', low: -180, high: 380 }
         ];
         const maxSpan = 2000;
-        const centerX = 350;
-        const scaleW = 190;
+        const centerX = 438;
+        const scaleW = 175;
         const tRows = factors.map((f, idx) => {
           const y = 26 + idx * 36;
           const wLow = Math.round((Math.abs(f.low) / maxSpan) * scaleW);
           const wHigh = Math.round((f.high / maxSpan) * scaleW);
           return `
             <g>
-              <text x="10" y="${y + 13}" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="11" font-weight="600">${f.label}</text>
+              <text x="242" y="${y + 13}" text-anchor="end" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="11" font-weight="600">${f.label}</text>
               <rect x="${centerX - wLow}" y="${y}" width="${wLow}" height="18" fill="#10b981" opacity="0.88" rx="2"/>
               <text x="${centerX - wLow - 6}" y="${y + 13}" text-anchor="end" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="10">-${Math.abs(f.low)}</text>
               <rect x="${centerX}" y="${y}" width="${wHigh}" height="18" fill="#f43f5e" opacity="0.88" rx="2"/>
@@ -1642,7 +1648,7 @@
             </g>`;
         }).join('');
         document.getElementById('tornadoSvgWrap').innerHTML = `
-          <svg viewBox="0 0 620 212" width="100%" style="min-width:520px;">
+          <svg viewBox="0 0 680 212" width="100%" style="min-width:560px;">
             <line x1="${centerX}" y1="14" x2="${centerX}" y2="202" stroke="#fbbf24" stroke-width="1.5"/>
             <text x="${centerX}" y="10" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">BASE ATUAL (R$ 0)</text>
             ${tRows}
