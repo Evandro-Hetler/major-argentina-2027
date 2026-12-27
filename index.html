@@ -635,10 +635,11 @@
               <div class="ctrl-group">
                 <label class="ctrl-label">Cidade / Hub de Saída no Brasil</label>
                 <select id="selOrigin">
-                  <option value="sp" selected>São Paulo (GRU / CGH) — Voos diretos</option>
+                  <option value="gyn" selected>Goiânia (GYN) — Conexão em Guarulhos (Gol/LATAM)</option>
+                  <option value="bsb">Brasília (BSB) — Voo DIRETO p/ Aeroparque (+2h20 carro BR-060)</option>
+                  <option value="sp">São Paulo (GRU / CGH) — Voos diretos</option>
                   <option value="rj">Rio de Janeiro (GIG) — Voos diretos</option>
-                  <option value="sul">Sul (POA / FLN / CWB) — Direto ou conexão curta</option>
-                  <option value="centro">MG / Centro-Oeste (CNF / BSB / GYN)</option>
+                  <option value="sul">Sul (POA / FLN / CWB)</option>
                   <option value="ne">Nordeste / Norte (Conexão via GRU/GIG)</option>
                 </select>
               </div>
@@ -662,8 +663,8 @@
                 </select>
               </div>
               <div class="ctrl-group">
-                <div class="ctrl-label"><span>Tarifa Aérea Ida/Volta c/ Taxas</span><span class="val" id="lblFlightCustom">R$ 1.950</span></div>
-                <input type="range" id="rngFlight" min="450" max="3600" step="50" value="1950" />
+                <div class="ctrl-label"><span>Tarifa Aérea Ida/Volta c/ Taxas</span><span class="val" id="lblFlightCustom">R$ 2.150</span></div>
+                <input type="range" id="rngFlight" min="450" max="3600" step="50" value="2150" />
               </div>
             </div>
 
@@ -1360,10 +1361,10 @@
       const state = {
         ticketMode: 'prudente',
         ticket: 1550,
-        origin: 'sp',
+        origin: 'gyn',
         bag: 'light',
         airportAR: 'eze',
-        flight: 1950,
+        flight: 2150,
         stayType: 'solo_hotel',
         neighborhood: 'vc',
         squadSize: 1,
@@ -1393,10 +1394,11 @@
       };
 
       const FLIGHT_MATRIX = {
+        gyn:    { lowcost: 1750, basic: 1900, light: 2150, plus: 2600 },
+        bsb:    { lowcost: 1450, basic: 1600, light: 1850, plus: 2280 },
         sp:     { lowcost: 1250, basic: 1450, light: 1950, plus: 2350 },
         rj:     { lowcost: 1300, basic: 1500, light: 1950, plus: 2380 },
         sul:    { lowcost: 1350, basic: 1550, light: 1900, plus: 2300 },
-        centro: { lowcost: 1750, basic: 1900, light: 2300, plus: 2750 },
         ne:     { lowcost: 2150, basic: 2300, light: 2700, plus: 3150 }
       };
 
@@ -1841,14 +1843,16 @@
       function applyPreset(name) {
         document.querySelectorAll('#presetBar .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === name));
         if (name === 'prudente') {
-          Object.assign(state, { ticketMode: 'prudente', ticket: 1550, bag: 'light', flight: 1950, stayType: 'solo_hotel', neighborhood: 'vc', squadSize: 1, hotel: 2100, burgers: 1, waters: 2, beers: 1, outsideFood: 'medio', food: 1500, trans: 680, extra: 570, merch: 0 });
+          Object.assign(state, { ticketMode: 'prudente', ticket: 1550, origin: 'gyn', bag: 'light', flight: 2150, stayType: 'solo_hotel', neighborhood: 'vc', squadSize: 1, hotel: 2100, burgers: 1, waters: 2, beers: 1, outsideFood: 'medio', food: 1500, trans: 680, extra: 570, merch: 0 });
         } else if (name === 'enxuto') {
-          Object.assign(state, { ticketMode: 'alta_face', ticket: 1240, bag: 'basic', flight: 1560, stayType: 'hostel', neighborhood: 'al', squadSize: 1, hotel: 1680, burgers: 1, waters: 2, beers: 0, outsideFood: 'raiz', food: 1200, trans: 544, extra: 456, merch: 0 });
+          Object.assign(state, { ticketMode: 'alta_face', ticket: 1240, origin: 'bsb', bag: 'basic', flight: 1600, stayType: 'hostel', neighborhood: 'al', squadSize: 1, hotel: 1680, burgers: 1, waters: 2, beers: 0, outsideFood: 'raiz', food: 1200, trans: 544, extra: 456, merch: 0 });
         } else if (name === 'lobby4') {
-          Object.assign(state, { ticketMode: 'prudente', ticket: 1550, bag: 'light', flight: 1950, stayType: 'airbnb_grp', neighborhood: 'vc', squadSize: 4, hotel: 850, burgers: 1, waters: 2, beers: 1, outsideFood: 'medio', food: 1500, trans: 480, extra: 570, merch: 0 });
+          Object.assign(state, { ticketMode: 'prudente', ticket: 1550, origin: 'bsb', bag: 'light', airportAR: 'aep', flight: 1850, stayType: 'airbnb_grp', neighborhood: 'vc', squadSize: 4, hotel: 850, burgers: 1, waters: 2, beers: 1, outsideFood: 'medio', food: 1500, trans: 380, extra: 570, merch: 0 });
         } else if (name === 'conforto') {
-          Object.assign(state, { ticketMode: 'baja', ticket: 1860, bag: 'light', flight: 2340, stayType: 'solo_hotel', neighborhood: 'vc', squadSize: 1, hotel: 2520, burgers: 1, waters: 2, beers: 2, outsideFood: 'parrilla', food: 1800, trans: 816, extra: 684, merch: 0 });
+          Object.assign(state, { ticketMode: 'baja', ticket: 1860, origin: 'gyn', bag: 'light', flight: 2340, stayType: 'solo_hotel', neighborhood: 'vc', squadSize: 1, hotel: 2520, burgers: 1, waters: 2, beers: 2, outsideFood: 'parrilla', food: 1800, trans: 816, extra: 684, merch: 0 });
         }
+        document.getElementById('selOrigin').value = state.origin;
+        document.getElementById('selAirportAR').value = state.airportAR;
         document.getElementById('selTicket').value = state.ticketMode;
         document.getElementById('rngTicket').value = state.ticket;
         document.getElementById('selBag').value = state.bag;
@@ -1938,6 +1942,11 @@
           state.bag = document.getElementById('selBag').value;
           state.flight = FLIGHT_MATRIX[state.origin][state.bag];
           document.getElementById('rngFlight').value = state.flight;
+          if (state.origin === 'bsb') {
+            state.airportAR = 'aep';
+            document.getElementById('selAirportAR').value = 'aep';
+            recomputeHotelFromParams();
+          }
           renderAll();
         });
       });
